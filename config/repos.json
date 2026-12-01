@@ -1,0 +1,69 @@
+{
+  "cohort_version": "1.0",
+  "baseline_start": "2022-01-01",
+  "description": "Fixed cohort of 50 flagship public open-source repositories that maintained active, native GitHub Pull Request workflows well before 2022-01-01 (preventing survivorship/denominator drift and excluding Gerrit/CLI-landed mirrors such as golang/go or apache/spark).",
+  "ecosystems": {
+    "Python": [
+      "fastapi/fastapi",
+      "pydantic/pydantic",
+      "pytest-dev/pytest",
+      "pallets/flask",
+      "python-poetry/poetry",
+      "aio-libs/aiohttp",
+      "encode/httpx",
+      "scrapy/scrapy",
+      "python/cpython"
+    ],
+    "JavaScript/TypeScript": [
+      "facebook/react",
+      "vercel/next.js",
+      "vuejs/core",
+      "sveltejs/svelte",
+      "microsoft/TypeScript",
+      "vitejs/vite",
+      "eslint/eslint",
+      "prettier/prettier",
+      "tailwindlabs/tailwindcss"
+    ],
+    "Systems (Rust/Go/C++)": [
+      "rust-lang/rust",
+      "tokio-rs/tokio",
+      "serde-rs/serde",
+      "denoland/deno",
+      "caddyserver/caddy",
+      "gohugoio/hugo",
+      "godotengine/godot",
+      "redis/redis"
+    ],
+    "Cloud & Infra": [
+      "kubernetes/kubernetes",
+      "prometheus/prometheus",
+      "grafana/grafana",
+      "hashicorp/terraform",
+      "helm/helm",
+      "envoyproxy/envoy",
+      "istio/istio",
+      "traefik/traefik"
+    ],
+    "AI/ML & Data": [
+      "pandas-dev/pandas",
+      "scikit-learn/scikit-learn",
+      "numpy/numpy",
+      "dask/dask",
+      "huggingface/transformers",
+      "ray-project/ray",
+      "mlflow/mlflow",
+      "gradio-app/gradio"
+    ],
+    "Apps & DevTools": [
+      "home-assistant/core",
+      "microsoft/vscode",
+      "neovim/neovim",
+      "obsproject/obs-studio",
+      "storybookjs/storybook",
+      "supabase/supabase",
+      "strapi/strapi",
+      "jupyterlab/jupyterlab"
+    ]
+  }
+}

@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSS PR Triage Tracker — Empirical Open-Source Review Load (2022–Present)</title>
+  <meta
+    name="description"
+    content="Empirical longitudinal study tracking pull request volume, 30-day triage outcomes, human review latency, and diff sizes across 50 flagship open-source repositories since 2022."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #0D1117;
+      --bg-card: #161B22;
+      --bg-elevated: #1C222B;
+      --border-hairline: #2A313C;
+      --border-subtle: #21262D;
+      --text-primary: #E6EDF3;
+      --text-muted: #8B949E;
+      --text-dim: #6E7681;
+      --accent-amber: #F59E0B;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-blue: #38BDF8;
+      --accent-blue-soft: rgba(56, 189, 248, 0.14);
+      --accent-coral: #EF4444;
+      --accent-coral-soft: rgba(239, 68, 68, 0.14);
+      --accent-emerald: #10B981;
+      --accent-slate: #64748B;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    a:hover {
+      color: #7DD3FC;
+      border-bottom-color: #7DD3FC;
+    }
+
+    .page-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 24px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .masthead-main {
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.6vw, 30px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 780px;
+    }
+
+    .masthead-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .masthead-meta span strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Partial Backfill Notice Banner (shown automatically if <50 repos synced) */
+    .status-notice {
+      display: none;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-amber);
+      padding: 10px 14px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .status-notice strong {
+      color: var(--text-primary);
+    }
+
+    /* Sticky Filter Bar */
+    .controls-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(13, 17, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 2px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .seg-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .seg-btn.active {
+      background-color: var(--bg-elevated);
+      color: var(--text-primary);
+      box-shadow: inset 0 -2px 0 var(--accent-amber);
+    }
+
+    .scope-select {
+      appearance: none;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 6px 30px 6px 10px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      cursor: pointer;
+      background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+        linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+      background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+      min-width: 210px;
+    }
+
+    .scope-select:focus {
+      outline: 1px solid var(--accent-amber);
+      border-color: var(--accent-amber);
+    }
+
+    .scope-select[hidden] {
+      display: none;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 128px;
+    }
+
+    .kpi-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-delta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .kpi-delta.neutral {
+      color: var(--text-muted);
+      background-color: rgba(139, 148, 158, 0.12);
+    }
+
+    .kpi-delta.strain {
+      color: #FCA5A5;
+      background-color: var(--accent-coral-soft);
+    }
+
+    .kpi-delta.relief {
+      color: #6EE7B7;
+      background-color: rgba(16, 185, 129, 0.14);
+    }
+
+    .kpi-delta.amber {
+      color: #FCD34D;
+      background-color: var(--accent-amber-soft);
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-dim);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .chart-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 18px 18px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-header {
+      margin-bottom: 10px;
+    }
+
+    .chart-header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .chart-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chart-desc {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .chart-canvas {
+      width: 100%;
+      height: 330px;
+    }
+
+    /* Methodology Footer Panel */
+    .methodology-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      padding: 24px;
+    }
+
+    .methodology-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .methodology-header h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .methodology-links {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .method-block h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-amber);
+    }
+
+    .method-block p,
+    .method-block ul {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .method-block ul {
+      padding-left: 16px;
+    }
+
+    .method-block li {
+      margin-bottom: 4px;
+    }
+
+    .method-block code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-primary);
+      background-color: var(--bg-elevated);
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+
+    .audit-bar {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .error-banner {
+      display: none;
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid var(--accent-coral);
+      color: var(--text-primary);
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+
+    @media (max-width: 1080px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+      .methodology-grid {
+        grid-template-columns: 1fr;
+      }
+      .masthead-meta {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-shell {
+        padding: 20px 14px 48px;
+      }
+      .kpi-strip {
+        grid-template-columns: 1fr;
+      }
+      .controls-bar {
+        position: static;
+      }
+      .chart-canvas {
+        height: 290px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-main">
+        <div class="eyebrow">Longitudinal Open-Source Telemetry · 2022–Present</div>
+        <h1>Are Open-Source Maintainers Being Overwhelmed by External Pull Requests?</h1>
+        <p class="subtitle">
+          Fixed-cohort empirical measurement of non-bot PR volume, 30-day triage outcomes, human review latency,
+          and diff sizes across flagship GitHub repositories with pre-2022 baselines.
+        </p>
+      </div>
+      <div class="masthead-meta" id="masthead-meta">
+        <span>Cohort: <strong id="meta-cohort-count">—</strong></span>
+        <span>30d Maturity Cutoff: <strong id="meta-cutoff">—</strong></span>
+        <span>Last Synced: <strong id="meta-updated">—</strong></span>
+      </div>
+    </header>
+
+    <div id="error-banner" class="error-banner" role="alert"></div>
+    <div id="status-notice" class="status-notice"></div>
+
+    <section class="controls-bar" aria-label="Dashboard Filters">
+      <div class="control-group">
+        <span class="control-label">Scope</span>
+        <div class="segmented" id="scope-mode-buttons" role="group" aria-label="Scope Level">
+          <button type="button" class="seg-btn active" id="btn-scope-overall" data-scope-mode="overall">
+            All Cohort Repos
+          </button>
+          <button type="button" class="seg-btn" id="btn-scope-ecosystem" data-scope-mode="ecosystem">
+            By Ecosystem
+          </button>
+          <button type="button" class="seg-btn" id="btn-scope-repo" data-scope-mode="repo">
+            Individual Repo
+          </button>
+        </div>
+        <select id="select-ecosystem" class="scope-select" aria-label="Select Ecosystem" hidden></select>
+        <select id="select-repo" class="scope-select" aria-label="Select Repository" hidden></select>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Contributor Tier</span>
+        <div class="segmented" id="tier-buttons" role="group" aria-label="Contributor Tier">
+          <button type="button" class="seg-btn active" id="btn-tier-external" data-tier="external">
+            External / First-Time
+          </button>
+          <button type="button" class="seg-btn" id="btn-tier-returning" data-tier="returning">
+            Returning
+          </button>
+          <button type="button" class="seg-btn" id="btn-tier-insider" data-tier="insider">
+            Maintainers / Insiders
+          </button>
+          <button type="button" class="seg-btn" id="btn-tier-all" data-tier="all">
+            All Non-Bot
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip" aria-label="Baseline vs Recent Summary Metrics">
+      <article class="kpi-card">
+        <div class="kpi-title">
+          <span>Monthly PR Volume</span>
+          <span id="kpi-vol-tier-label" style="font-family: var(--font-mono); font-size: 11px;">External</span>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-vol-value">—</div>
+          <div class="kpi-delta neutral" id="kpi-vol-delta">—</div>
+        </div>
+        <div class="kpi-sub" id="kpi-vol-sub">2022–2023 baseline: —</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-title">
+          <span>30-Day Ghosted Rate</span>
+          <span style="font-family: var(--font-mono); font-size: 11px;">Unresponded &amp; Open</span>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-ghost-value">—</div>
+          <div class="kpi-delta neutral" id="kpi-ghost-delta">—</div>
+        </div>
+        <div class="kpi-sub" id="kpi-ghost-sub">2022–2023 baseline: —</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-title">
+          <span>Median Review Wait</span>
+          <span style="font-family: var(--font-mono); font-size: 11px;">1st Human Response</span>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-wait-value">—</div>
+          <div class="kpi-delta neutral" id="kpi-wait-delta">—</div>
+        </div>
+        <div class="kpi-sub" id="kpi-wait-sub">2022–2023 baseline: —</div>
+      </article>
+
+      <article class="kpi-card">
+        <div class="kpi-title">
+          <span>Median PR Diff Size</span>
+          <span style="font-family: var(--font-mono); font-size: 11px;">Additions + Deletions</span>
+        </div>
+        <div class="kpi-value-row">
+          <div class="kpi-value" id="kpi-diff-value">—</div>
+          <div class="kpi-delta neutral" id="kpi-diff-delta">—</div>
+        </div>
+        <div class="kpi-sub" id="kpi-diff-sub">2022–2023 baseline: —</div>
+      </article>
+    </section>
+
+    <main class="charts-grid">
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-header-top">
+            <h2 class="chart-title">1. Monthly Incoming PR Volume</h2>
+            <span class="chart-tag" id="tag-chart-volume">Stacked by Contributor Tier</span>
+          </div>
+          <p class="chart-desc">
+            Matured non-bot pull requests opened per calendar month, segmented into External, Returning, and Insider authors.
+          </p>
+        </div>
+        <div id="chart-volume" class="chart-canvas" role="img" aria-label="Monthly Incoming PR Volume Chart"></div>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-header-top">
+            <h2 class="chart-title">2. 30-Day Triage Outcomes (%)</h2>
+            <span class="chart-tag" id="tag-chart-outcomes">External / First-Time</span>
+          </div>
+          <p class="chart-desc">
+            Share of PRs within 30 days of creation: Merged, Closed Unmerged, Open with Human Response, or Open &amp; Ghosted.
+          </p>
+        </div>
+        <div id="chart-outcomes" class="chart-canvas" role="img" aria-label="30-Day Triage Outcomes Chart"></div>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-header-top">
+            <h2 class="chart-title">3. Time to First Human Response</h2>
+            <span class="chart-tag" id="tag-chart-latency">Median + P75 Band (Hours)</span>
+          </div>
+          <p class="chart-desc">
+            Hours from PR creation to earliest non-author, non-bot review or comment (among PRs receiving a human response ≤30d).
+          </p>
+        </div>
+        <div id="chart-latency" class="chart-canvas" role="img" aria-label="Time to First Human Response Chart"></div>
+      </section>
+
+      <section class="chart-card">
+        <div class="chart-header">
+          <div class="chart-header-top">
+            <h2 class="chart-title" id="title-chart-diff">4. External PR Diff Size</h2>
+            <span class="chart-tag" id="tag-chart-diff">Median + P75 Lines Changed</span>
+          </div>
+          <p class="chart-desc">
+            Lines modified (<code>additions + deletions</code>) per pull request over time, testing whether incoming diffs are expanding.
+          </p>
+        </div>
+        <div id="chart-diff" class="chart-canvas" role="img" aria-label="PR Diff Size Chart"></div>
+      </section>
+    </main>
+
+    <footer class="methodology-panel">
+      <div class="methodology-header">
+        <h2>Methodology, Definitions &amp; Reproducibility</h2>
+        <div class="methodology-links">
+          <a id="link-repos-json" href="https://github.com/hbattat/git-ghosted/blob/main/config/repos.json" target="_blank" rel="noopener">config/repos.json</a>
+          <a id="link-bots-json" href="https://github.com/hbattat/git-ghosted/blob/main/config/bots.json" target="_blank" rel="noopener">config/bots.json</a>
+          <a id="link-aggregate-py" href="https://github.com/hbattat/git-ghosted/blob/main/scripts/aggregate.py" target="_blank" rel="noopener">scripts/aggregate.py</a>
+          <a id="link-repo-root" href="https://github.com/hbattat/git-ghosted" target="_blank" rel="noopener">GitHub Repository</a>
+        </div>
+      </div>
+
+      <div class="methodology-grid">
+        <div class="method-block">
+          <h3>Fixed Cohort &amp; Hygiene</h3>
+          <ul>
+            <li>
+              <strong>Zero Denominator Drift:</strong> Fixed cohort of <span id="meth-cohort-size">50</span> pre-2022 OSS repositories using native GitHub merges. Partially backfilled repos are isolated until <code>backfill_complete = true</code>.
+            </li>
+            <li>
+              <strong>Bot Exclusion &amp; Deep Threads:</strong> Strips GitHub <code>Bot</code>/<code>Mannequin</code> actors and <code>config/bots.json</code> logins, and expands <code>&gt;10</code> bot-saturated threads to <code>first: 60</code> so human reviews are not masked.
+            </li>
+            <li>
+              <strong>Drafts:</strong> Excludes unsubmitted work-in-progress PRs that remain open drafts (<code>isDraft = true AND state = 'OPEN'</code>).
+            </li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h3>Point-in-Time Contributor Tiers</h3>
+          <ul>
+            <li>
+              <code>External / First-Time</code>: Non-insiders with <strong>zero prior merged PRs</strong> in the repository at <code>createdAt</code> (correcting GitHub's retroactive <code>NONE &rarr; CONTRIBUTOR</code> flip when a first PR merges).
+            </li>
+            <li>
+              <code>Returning</code>: Non-insiders who already landed an earlier merged PR prior to <code>createdAt</code> (or pre-2022 <code>CONTRIBUTOR</code>s).
+            </li>
+            <li>
+              <code>Maintainers / Insiders</code>: Core team and org members (<code>MEMBER</code>, <code>COLLABORATOR</code>, <code>OWNER</code>).
+            </li>
+          </ul>
+        </div>
+
+        <div class="method-block">
+          <h3>Fixed 30-Day Maturity Window</h3>
+          <p style="margin-bottom: 8px;">
+            To eliminate right-censoring, only PRs with <code>createdAt &le; sync_watermark - 30 days</code> in complete matured calendar months enter the time series. Every matured PR is classified into one of four outcomes at <code>t = +30d</code>:
+          </p>
+          <ul>
+            <li><code>Merged &le;30d</code>: <code>mergedAt &le; createdAt + 30d</code></li>
+            <li><code>Closed Unmerged &le;30d</code>: unmerged &amp; <code>closedAt &le; createdAt + 30d</code></li>
+            <li><code>Open w/ Response &le;30d</code>: open at +30d with human response <code>&le; +30d</code></li>
+            <li><code>Open &amp; Ghosted &gt;30d</code>: open at +30d with zero human response in 30d</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="audit-bar" id="audit-bar">
+        <span id="audit-counts">Raw PRs inspected: —</span>
+        <span id="audit-windows">Baseline vs. Recent window: —</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const TIER_LABELS = {
+        external: 'External / First-Time',
+        returning: 'Returning Contributors',
+        insider: 'Maintainers / Insiders',
+        all: 'All Non-Bot'
+      };
+
+      const TIER_SHORT = {
+        external: 'External',
+        returning: 'Returning',
+        insider: 'Insiders',
+        all: 'All Non-Bot'
+      };
+
+      const PALETTE = {
+        bgCard: '#161B22',
+        border: '#2A313C',
+        gridLine: 'rgba(42, 49, 60, 0.55)',
+        textPrimary: '#E6EDF3',
+        textMuted: '#8B949E',
+        amber: '#F59E0B',
+        blue: '#38BDF8',
+        coral: '#EF4444',
+        emerald: '#10B981',
+        slate: '#64748B',
+        insiderTeal: '#2DD4BF'
+      };
+
+      const state = {
+        data: null,
+        scopeMode: 'overall', // 'overall' | 'ecosystem' | 'repo'
+        selectedEcosystem: null,
+        selectedRepo: null,
+        tier: 'external'
+      };
+
+      const charts = {
+        volume: null,
+        outcomes: null,
+        latency: null,
+        diff: null
+      };
+
+      function detectGitHubRepoLinks() {
+        const host = window.location.hostname;
+        const pathParts = window.location.pathname.split('/').filter(Boolean);
+        if (host.endsWith('.github.io') && pathParts.length >= 1) {
+          const owner = host.replace('.github.io', '');
+          const repo = pathParts[0];
+          const base = `https://github.com/${owner}/${repo}`;
+          document.getElementById('link-repos-json').href = `${base}/blob/main/config/repos.json`;
+          document.getElementById('link-bots-json').href = `${base}/blob/main/config/bots.json`;
+          document.getElementById('link-aggregate-py').href = `${base}/blob/main/scripts/aggregate.py`;
+          document.getElementById('link-repo-root').href = base;
+        }
+      }
+
+      function fmtInt(v) {
+        if (v === null || v === undefined || Number.isNaN(v)) return '—';
+        return Math.round(v).toLocaleString('en-US');
+      }
+
+      function fmtDec(v, digits = 1) {
+        if (v === null || v === undefined || Number.isNaN(v)) return '—';
+        return Number(v).toLocaleString('en-US', {
+          minimumFractionDigits: digits,
+          maximumFractionDigits: digits
+        });
+      }
+
+      function fmtSigned(v, suffix = '', digits = 1) {
+        if (v === null || v === undefined || Number.isNaN(v)) return null;
+        const sign = v > 0 ? '+' : '';
+        return `${sign}${fmtDec(v, digits)}${suffix}`;
+      }
+
+      function getActiveScopeObject() {
+        if (!state.data) return null;
+        if (state.scopeMode === 'ecosystem' && state.selectedEcosystem) {
+          return state.data.ecosystems[state.selectedEcosystem] || state.data.overall;
+        }
+        if (state.scopeMode === 'repo' && state.selectedRepo) {
+          return state.data.repos[state.selectedRepo] || state.data.overall;
+        }
+        return state.data.overall;
+      }
+
+      function getActiveScopeLabel() {
+        if (state.scopeMode === 'ecosystem' && state.selectedEcosystem) {
+          return state.selectedEcosystem;
+        }
+        if (state.scopeMode === 'repo' && state.selectedRepo) {
+          return state.selectedRepo;
+        }
+        return 'All Cohort Repos';
+      }
+
+      function setDeltaBadge(el, text, tone) {
+        el.className = `kpi-delta ${tone}`;
+        el.textContent = text;
+      }
+
+      function renderKPIs(scopeObj) {
+        const tierObj = scopeObj.tiers[state.tier];
+        const kpis = tierObj.kpis;
+        const rec = kpis.recent || {};
+        const base = kpis.baseline || {};
+        const deltas = kpis.deltas || {};
+        const hasBase = Boolean(kpis.baseline_available);
+
+        document.getElementById('kpi-vol-tier-label').textContent = TIER_SHORT[state.tier];
+
+        // 1. Monthly Volume
+        document.getElementById('kpi-vol-value').textContent =
+          rec.avg_monthly_prs !== null && rec.avg_monthly_prs !== undefined
+            ? `${fmtDec(rec.avg_monthly_prs, rec.avg_monthly_prs >= 100 ? 0 : 1)} / mo`
+            : '—';
+        if (hasBase && deltas.volume_pct_change !== null) {
+          const d = deltas.volume_pct_change;
+          setDeltaBadge(
+            document.getElementById('kpi-vol-delta'),
+            fmtSigned(d, '%', 1),
+            Math.abs(d) < 3 ? 'neutral' : d > 0 ? 'amber' : 'neutral'
+          );
+          document.getElementById('kpi-vol-sub').textContent =
+            `2022–2023 avg: ${fmtDec(base.avg_monthly_prs, base.avg_monthly_prs >= 100 ? 0 : 1)}/mo · Recent: ${kpis.recent_label}`;
+        } else {
+          setDeltaBadge(document.getElementById('kpi-vol-delta'), 'Recent window', 'neutral');
+          document.getElementById('kpi-vol-sub').textContent =
+            `Window: ${kpis.recent_label} (awaiting 2022–2023 backfill)`;
+        }
+
+        // 2. Ghosted Rate
+        document.getElementById('kpi-ghost-value').textContent =
+          rec.ghosted_rate_pct !== null && rec.ghosted_rate_pct !== undefined
+            ? `${fmtDec(rec.ghosted_rate_pct, 1)}%`
+            : '—';
+        if (hasBase && deltas.ghosted_rate_pp_delta !== null) {
+          const d = deltas.ghosted_rate_pp_delta;
+          setDeltaBadge(
+            document.getElementById('kpi-ghost-delta'),
+            fmtSigned(d, ' pp', 1),
+            Math.abs(d) < 0.5 ? 'neutral' : d > 0 ? 'strain' : 'relief'
+          );
+          document.getElementById('kpi-ghost-sub').textContent =
+            `2022–2023 baseline: ${fmtDec(base.ghosted_rate_pct, 1)}% · Merged ≤30d: ${fmtDec(rec.merged_rate_pct, 1)}%`;
+        } else {
+          setDeltaBadge(document.getElementById('kpi-ghost-delta'), 'Recent window', 'neutral');
+          document.getElementById('kpi-ghost-sub').textContent =
+            `Merged ≤30d in window: ${fmtDec(rec.merged_rate_pct, 1)}%`;
+        }
+
+        // 3. Median Review Wait
+        document.getElementById('kpi-wait-value').textContent =
+          rec.median_response_h !== null && rec.median_response_h !== undefined
+            ? `${fmtDec(rec.median_response_h, 1)}h`
+            : '—';
+        if (hasBase && deltas.median_response_h_delta !== null) {
+          const d = deltas.median_response_h_delta;
+          setDeltaBadge(
+            document.getElementById('kpi-wait-delta'),
+            fmtSigned(d, 'h', 1),
+            Math.abs(d) < 0.25 ? 'neutral' : d > 0 ? 'strain' : 'relief'
+          );
+          document.getElementById('kpi-wait-sub').textContent =
+            `2022–2023 median: ${fmtDec(base.median_response_h, 1)}h · Recent P75: ${fmtDec(rec.p75_response_h, 1)}h`;
+        } else {
+          setDeltaBadge(document.getElementById('kpi-wait-delta'), 'Recent window', 'neutral');
+          document.getElementById('kpi-wait-sub').textContent =
+            `Recent P75 human wait: ${fmtDec(rec.p75_response_h, 1)}h`;
+        }
+
+        // 4. Median PR Diff Size
+        document.getElementById('kpi-diff-value').textContent =
+          rec.median_diff_lines !== null && rec.median_diff_lines !== undefined
+            ? `${fmtInt(rec.median_diff_lines)} loc`
+            : '—';
+        if (hasBase && deltas.median_diff_lines_pct_change !== null) {
+          const d = deltas.median_diff_lines_pct_change;
+          setDeltaBadge(
+            document.getElementById('kpi-diff-delta'),
+            fmtSigned(d, '%', 1),
+            Math.abs(d) < 3 ? 'neutral' : d > 0 ? 'amber' : 'relief'
+          );
+          document.getElementById('kpi-diff-sub').textContent =
+            `2022–2023 median: ${fmtInt(base.median_diff_lines)} loc · Files median: ${fmtInt(rec.median_changed_files)}`;
+        } else {
+          setDeltaBadge(document.getElementById('kpi-diff-delta'), 'Recent window', 'neutral');
+          document.getElementById('kpi-diff-sub').textContent =
+            `Median changed files in window: ${fmtInt(rec.median_changed_files)}`;
+        }
+      }
+
+      function baseTooltipConfig() {
+        return {
+          trigger: 'axis',
+          backgroundColor: 'rgba(22, 27, 34, 0.96)',
+          borderColor: PALETTE.border,
+          borderWidth: 1,
+          textStyle: {
+            color: PALETTE.textPrimary,
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 12
+          },
+          axisPointer: {
+            type: 'line',
+            lineStyle: { color: '#484F58', width: 1, type: 'dashed' }
+          }
+        };
+      }
+
+      function baseGridConfig() {
+        return {
+          top: 38,
+          right: 18,
+          bottom: 34,
+          left: 52
+        };
+      }
+
+      function baseXAxis(months) {
+        return {
+          type: 'category',
+          data: months,
+          axisLine: { lineStyle: { color: PALETTE.border } },
+          axisTick: { show: false },
+          axisLabel: {
+            color: PALETTE.textMuted,
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 11,
+            hideOverlap: true
+          }
+        };
+      }
+
+      function baseYAxis(formatter) {
+        return {
+          type: 'value',
+          splitLine: { lineStyle: { color: PALETTE.gridLine } },
+          axisLine: { show: false },
+          axisTick: { show: false },
+          axisLabel: {
+            color: PALETTE.textMuted,
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 11,
+            formatter: formatter
+          }
+        };
+      }
+
+      function baseLegend() {
+        return {
+          top: 0,
+          left: 0,
+          itemWidth: 10,
+          itemHeight: 10,
+          textStyle: {
+            color: PALETTE.textMuted,
+            fontFamily: "'Inter', sans-serif",
+            fontSize: 12
+          }
+        };
+      }
+
+      function renderVolumeChart(months, scopeObj) {
+        const ext = scopeObj.tiers.external.count;
+        const ret = scopeObj.tiers.returning.count;
+        const ins = scopeObj.tiers.insider.count;
+
+        const focusTier = state.tier;
+        const opacityFor = (t) => (focusTier === 'all' || focusTier === t ? 0.92 : 0.2);
+
+        document.getElementById('tag-chart-volume').textContent =
+          focusTier === 'all' ? 'All Non-Bot Tiers' : `Highlighting ${TIER_SHORT[focusTier]}`;
+
+        charts.volume.setOption(
+          {
+            animationDuration: 280,
+            legend: baseLegend(),
+            grid: baseGridConfig(),
+            tooltip: {
+              ...baseTooltipConfig(),
+              formatter: (params) => {
+                if (!params || !params.length) return '';
+                const idx = params[0].dataIndex;
+                const eVal = ext[idx] || 0;
+                const rVal = ret[idx] || 0;
+                const iVal = ins[idx] || 0;
+                const tot = eVal + rVal + iVal;
+                const pct = (v) => (tot > 0 ? ((v * 100) / tot).toFixed(1) + '%' : '0.0%');
+                return [
+                  `<div style="margin-bottom:6px;font-weight:600;color:#E6EDF3">${months[idx]} · ${getActiveScopeLabel()}</div>`,
+                  `<div><span style="color:${PALETTE.amber}">●</span> External:  <strong>${fmtInt(eVal)}</strong> (${pct(eVal)})</div>`,
+                  `<div><span style="color:${PALETTE.blue}">●</span> Returning: <strong>${fmtInt(rVal)}</strong> (${pct(rVal)})</div>`,
+                  `<div><span style="color:${PALETTE.insiderTeal}">●</span> Insiders:  <strong>${fmtInt(iVal)}</strong> (${pct(iVal)})</div>`,
+                  `<div style="margin-top:5px;padding-top:4px;border-top:1px solid #2A313C">Total Non-Bot: <strong>${fmtInt(tot)}</strong></div>`
+                ].join('');
+              }
+            },
+            xAxis: baseXAxis(months),
+            yAxis: baseYAxis((v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v)),
+            series: [
+              {
+                name: 'External / First-Time',
+                type: 'bar',
+                stack: 'vol',
+                barMaxWidth: 28,
+                itemStyle: { color: PALETTE.amber, opacity: opacityFor('external') },
+                data: ext
+              },
+              {
+                name: 'Returning',
+                type: 'bar',
+                stack: 'vol',
+                barMaxWidth: 28,
+                itemStyle: { color: PALETTE.blue, opacity: opacityFor('returning') },
+                data: ret
+              },
+              {
+                name: 'Maintainers / Insiders',
+                type: 'bar',
+                stack: 'vol',
+                barMaxWidth: 28,
+                itemStyle: { color: PALETTE.insiderTeal, opacity: opacityFor('insider') },
+                data: ins
+              }
+            ]
+          },
+          true
+        );
+      }
+
+      function renderOutcomesChart(months, scopeObj) {
+        const t = scopeObj.tiers[state.tier];
+        document.getElementById('tag-chart-outcomes').textContent = TIER_LABELS[state.tier];
+
+        const isSparse = months.length <= 4;
+        const chartType = isSparse ? 'bar' : 'line';
+
+        const makeOutcomeSeries = (name, color, dataArr, areaOpacity) => {
+          const base = {
+            name,
+            type: chartType,
+            stack: 'outcomes',
+            data: dataArr,
+            itemStyle: { color }
+          };
+          if (chartType === 'bar') {
+            base.barMaxWidth = 34;
+          } else {
+            base.smooth = 0.15;
+            base.showSymbol = months.length <= 12;
+            base.symbolSize = 5;
+            base.lineStyle = { width: 1.4, color };
+            base.areaStyle = { color, opacity: areaOpacity };
+          }
+          return base;
+        };
+
+        charts.outcomes.setOption(
+          {
+            animationDuration: 280,
+            legend: baseLegend(),
+            grid: baseGridConfig(),
+            tooltip: {
+              ...baseTooltipConfig(),
+              formatter: (params) => {
+                if (!params || !params.length) return '';
+                const idx = params[0].dataIndex;
+                const n = t.count[idx] || 0;
+                if (n === 0) {
+                  return `<div><strong>${months[idx]}</strong><br/>No matured PRs in tier</div>`;
+                }
+                return [
+                  `<div style="margin-bottom:6px;font-weight:600;color:#E6EDF3">${months[idx]} · ${TIER_SHORT[state.tier]} (n=${fmtInt(n)})</div>`,
+                  `<div><span style="color:${PALETTE.coral}">●</span> Open &amp; Ghosted &gt;30d: <strong>${fmtDec(t.open_ghosted_30d_pct[idx], 1)}%</strong> (${fmtInt(t.open_ghosted_30d[idx])})</div>`,
+                  `<div><span style="color:${PALETTE.blue}">●</span> Open w/ Response:    <strong>${fmtDec(t.open_responded_30d_pct[idx], 1)}%</strong> (${fmtInt(t.open_responded_30d[idx])})</div>`,
+                  `<div><span style="color:${PALETTE.slate}">●</span> Closed Unmerged:     <strong>${fmtDec(t.closed_unmerged_30d_pct[idx], 1)}%</strong> (${fmtInt(t.closed_unmerged_30d[idx])})</div>`,
+                  `<div><span style="color:${PALETTE.emerald}">●</span> Merged &le;30d:         <strong>${fmtDec(t.merged_30d_pct[idx], 1)}%</strong> (${fmtInt(t.merged_30d[idx])})</div>`
+                ].join('');
+              }
+            },
+            xAxis: baseXAxis(months),
+            yAxis: {
+              ...baseYAxis((v) => `${v}%`),
+              min: 0,
+              max: 100
+            },
+            series: [
+              makeOutcomeSeries('Merged ≤30d', PALETTE.emerald, t.merged_30d_pct, 0.28),
+              makeOutcomeSeries('Closed Unmerged ≤30d', PALETTE.slate, t.closed_unmerged_30d_pct, 0.32),
+              makeOutcomeSeries('Open w/ Response ≤30d', PALETTE.blue, t.open_responded_30d_pct, 0.30),
+              makeOutcomeSeries('Open & Ghosted >30d', PALETTE.coral, t.open_ghosted_30d_pct, 0.42)
+            ]
+          },
+          true
+        );
+      }
+
+      function renderBandChart(chartInstance, months, medianArr, p75Arr, opts) {
+        const bandDelta = months.map((_, i) => {
+          const m = medianArr[i];
+          const p = p75Arr[i];
+          if (m === null || m === undefined || p === null || p === undefined) return null;
+          return Math.max(0, Number((p - m).toFixed(2)));
+        });
+
+        const showDots = months.length <= 14;
+
+        chartInstance.setOption(
+          {
+            animationDuration: 280,
+            legend: {
+              ...baseLegend(),
+              data: [opts.medianName, opts.p75Name]
+            },
+            grid: baseGridConfig(),
+            tooltip: {
+              ...baseTooltipConfig(),
+              formatter: opts.tooltipFormatter
+            },
+            xAxis: baseXAxis(months),
+            yAxis: baseYAxis(opts.yFormatter),
+            series: [
+              {
+                name: 'BandBase',
+                type: 'line',
+                stack: 'iqr',
+                data: medianArr,
+                lineStyle: { opacity: 0 },
+                symbol: 'none',
+                silent: true,
+                tooltip: { show: false }
+              },
+              {
+                name: 'Median–P75 Band',
+                type: 'line',
+                stack: 'iqr',
+                data: bandDelta,
+                lineStyle: { opacity: 0 },
+                areaStyle: { color: opts.bandColor },
+                symbol: 'none',
+                silent: true,
+                tooltip: { show: false }
+              },
+              {
+                name: opts.p75Name,
+                type: 'line',
+                data: p75Arr,
+                showSymbol: showDots,
+                symbolSize: 4,
+                lineStyle: { width: 1.3, type: 'dashed', color: opts.secondaryColor },
+                itemStyle: { color: opts.secondaryColor }
+              },
+              {
+                name: opts.medianName,
+                type: 'line',
+                data: medianArr,
+                showSymbol: showDots,
+                symbolSize: 6,
+                lineStyle: { width: 2.3, color: opts.primaryColor },
+                itemStyle: { color: opts.primaryColor }
+              }
+            ]
+          },
+          true
+        );
+      }
+
+      function renderLatencyChart(months, scopeObj) {
+        const t = scopeObj.tiers[state.tier];
+        document.getElementById('tag-chart-latency').textContent = `${TIER_SHORT[state.tier]} · Median + P75 (h)`;
+
+        renderBandChart(charts.latency, months, t.resp_median_h, t.resp_p75_h, {
+          medianName: 'Median Wait (h)',
+          p75Name: 'P75 Wait (h)',
+          primaryColor: PALETTE.amber,
+          secondaryColor: 'rgba(245, 158, 11, 0.65)',
+          bandColor: 'rgba(245, 158, 11, 0.14)',
+          yFormatter: (v) => `${v}h`,
+          tooltipFormatter: (params) => {
+            if (!params || !params.length) return '';
+            const idx = params[0].dataIndex;
+            const respondedCount =
+              (t.count[idx] || 0) - (t.open_ghosted_30d[idx] || 0);
+            return [
+              `<div style="margin-bottom:6px;font-weight:600;color:#E6EDF3">${months[idx]} · ${TIER_SHORT[state.tier]}</div>`,
+              `<div><span style="color:${PALETTE.amber}">●</span> Median 1st Response: <strong>${fmtDec(t.resp_median_h[idx], 2)}h</strong></div>`,
+              `<div><span style="color:${PALETTE.amber}">◌</span> P75 1st Response:    <strong>${fmtDec(t.resp_p75_h[idx], 2)}h</strong></div>`,
+              `<div style="margin-top:4px;color:#8B949E">PRs in month: ${fmtInt(t.count[idx])} (${fmtInt(respondedCount)} non-ghosted)</div>`
+            ].join('');
+          }
+        });
+      }
+
+      function renderDiffChart(months, scopeObj) {
+        const t = scopeObj.tiers[state.tier];
+        document.getElementById('title-chart-diff').textContent =
+          state.tier === 'external'
+            ? '4. External PR Diff Size'
+            : `4. ${TIER_SHORT[state.tier]} PR Diff Size`;
+        document.getElementById('tag-chart-diff').textContent = `${TIER_SHORT[state.tier]} · Lines Changed`;
+
+        renderBandChart(charts.diff, months, t.diff_median, t.diff_p75, {
+          medianName: 'Median Lines (LOC)',
+          p75Name: 'P75 Lines (LOC)',
+          primaryColor: PALETTE.blue,
+          secondaryColor: 'rgba(56, 189, 248, 0.65)',
+          bandColor: 'rgba(56, 189, 248, 0.13)',
+          yFormatter: (v) => (v >= 1000 ? `${(v / 1000).toFixed(1)}k` : v),
+          tooltipFormatter: (params) => {
+            if (!params || !params.length) return '';
+            const idx = params[0].dataIndex;
+            return [
+              `<div style="margin-bottom:6px;font-weight:600;color:#E6EDF3">${months[idx]} · ${TIER_SHORT[state.tier]}</div>`,
+              `<div><span style="color:${PALETTE.blue}">●</span> Median Diff Size: <strong>${fmtInt(t.diff_median[idx])} lines</strong></div>`,
+              `<div><span style="color:${PALETTE.blue}">◌</span> P75 Diff Size:    <strong>${fmtInt(t.diff_p75[idx])} lines</strong></div>`,
+              `<div style="margin-top:4px;color:#8B949E">Changed Files (Median / P75): ${fmtInt(t.files_median[idx])} / ${fmtInt(t.files_p75[idx])}</div>`
+            ].join('');
+          }
+        });
+      }
+
+      function updateAllViews() {
+        if (!state.data) return;
+        const scopeObj = getActiveScopeObject();
+        const months = state.data.months || [];
+
+        renderKPIs(scopeObj);
+        renderVolumeChart(months, scopeObj);
+        renderOutcomesChart(months, scopeObj);
+        renderLatencyChart(months, scopeObj);
+        renderDiffChart(months, scopeObj);
+      }
+
+      function syncControlsUI() {
+        document.querySelectorAll('#scope-mode-buttons .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.scopeMode === state.scopeMode);
+        });
+
+        const ecoSelect = document.getElementById('select-ecosystem');
+        const repoSelect = document.getElementById('select-repo');
+        ecoSelect.hidden = state.scopeMode !== 'ecosystem';
+        repoSelect.hidden = state.scopeMode !== 'repo';
+
+        document.querySelectorAll('#tier-buttons .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.tier === state.tier);
+        });
+      }
+
+      function populateSelectors(data) {
+        const ecoSelect = document.getElementById('select-ecosystem');
+        const repoSelect = document.getElementById('select-repo');
+
+        ecoSelect.innerHTML = '';
+        (data.metadata.ecosystems || []).forEach((eco) => {
+          const opt = document.createElement('option');
+          opt.value = eco;
+          opt.textContent = eco;
+          ecoSelect.appendChild(opt);
+        });
+        state.selectedEcosystem = data.metadata.ecosystems[0] || null;
+
+        repoSelect.innerHTML = '';
+        const byEco = {};
+        (data.metadata.repos || []).forEach((item) => {
+          if (!byEco[item.ecosystem]) byEco[item.ecosystem] = [];
+          byEco[item.ecosystem].push(item.repo);
+        });
+        Object.keys(byEco).forEach((eco) => {
+          const group = document.createElement('optgroup');
+          group.label = eco;
+          byEco[eco].forEach((r) => {
+            const opt = document.createElement('option');
+            opt.value = r;
+            opt.textContent = r;
+            group.appendChild(opt);
+          });
+          repoSelect.appendChild(group);
+        });
+        state.selectedRepo = (data.metadata.repos[0] && data.metadata.repos[0].repo) || null;
+
+        ecoSelect.addEventListener('change', (e) => {
+          state.selectedEcosystem = e.target.value;
+          updateAllViews();
+        });
+
+        repoSelect.addEventListener('change', (e) => {
+          state.selectedRepo = e.target.value;
+          updateAllViews();
+        });
+
+        document.querySelectorAll('#scope-mode-buttons .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.scopeMode = btn.dataset.scopeMode;
+            syncControlsUI();
+            updateAllViews();
+          });
+        });
+
+        document.querySelectorAll('#tier-buttons .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.tier = btn.dataset.tier;
+            syncControlsUI();
+            updateAllViews();
+          });
+        });
+      }
+
+      function populateMetadata(meta) {
+        document.getElementById('meta-cohort-count').textContent =
+          `${meta.synced_repo_count} / ${meta.configured_cohort_size} repos`;
+        document.getElementById('meta-cutoff').textContent =
+          (meta.maturity_cutoff_utc || '').slice(0, 10) || '—';
+        document.getElementById('meta-updated').textContent =
+          (meta.last_updated_utc || '').replace('T', ' ').replace('Z', ' UTC') || '—';
+        document.getElementById('meth-cohort-size').textContent =
+          String(meta.configured_cohort_size || 50);
+
+        document.getElementById('audit-counts').textContent =
+          `Matured non-bot PRs: ${fmtInt(meta.total_matured_non_bot_prs)} · ` +
+          `Bot PRs stripped: ${fmtInt(meta.excluded_bot_prs)} · ` +
+          `Open drafts excluded: ${fmtInt(meta.excluded_open_drafts)} · ` +
+          `Instant <5m closes: ${fmtInt(meta.instant_unresponded_closes_under_5m || 0)}`;
+
+        const bSpan =
+          meta.baseline_months && meta.baseline_months.length
+            ? `${meta.baseline_months[0]}..${meta.baseline_months[meta.baseline_months.length - 1]}`
+            : 'pending 2022–2023 backfill';
+        const rSpan =
+          meta.recent_months && meta.recent_months.length
+            ? `${meta.recent_months[0]}..${meta.recent_months[meta.recent_months.length - 1]}`
+            : '—';
+        document.getElementById('audit-windows').textContent =
+          `Baseline: ${bSpan} · Recent matured window: ${rSpan}`;
+
+        if (meta.synced_repo_count < meta.configured_cohort_size) {
+          const notice = document.getElementById('status-notice');
+          notice.style.display = 'block';
+          notice.innerHTML =
+            `<strong>Partial Cohort Sync Active:</strong> Currently displaying ` +
+            `<strong>${meta.synced_repo_count} of ${meta.configured_cohort_size}</strong> configured repositories ` +
+            `(${(dataMonthsSummary(state.data.months))}). Run <code>backfill.yml</code> batches to populate full 2022–present cohort.`;
+        }
+      }
+
+      function dataMonthsSummary(months) {
+        if (!months || !months.length) return '0 matured months';
+        if (months.length === 1) return months[0];
+        return `${months[0]} through ${months[months.length - 1]}, ${months.length} matured months`;
+      }
+
+      async function init() {
+        detectGitHubRepoLinks();
+
+        charts.volume = echarts.init(document.getElementById('chart-volume'));
+        charts.outcomes = echarts.init(document.getElementById('chart-outcomes'));
+        charts.latency = echarts.init(document.getElementById('chart-latency'));
+        charts.diff = echarts.init(document.getElementById('chart-diff'));
+
+        echarts.connect([charts.volume, charts.outcomes, charts.latency, charts.diff]);
+
+        window.addEventListener('resize', () => {
+          Object.values(charts).forEach((c) => c && c.resize());
+        });
+
+        try {
+          const resp = await fetch('./data/metrics.json', { cache: 'no-cache' });
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status} loading ./data/metrics.json`);
+          }
+          const payload = await resp.json();
+          state.data = payload;
+          populateSelectors(payload);
+          populateMetadata(payload.metadata || {});
+          syncControlsUI();
+          updateAllViews();
+        } catch (err) {
+          const banner = document.getElementById('error-banner');
+          banner.style.display = 'block';
+          banner.textContent =
+            `Unable to load ./data/metrics.json (${err.message}). Run scripts/fetch_prs.py and scripts/aggregate.py first.`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

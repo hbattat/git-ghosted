@@ -1,0 +1,79 @@
+name: Backfill Cohort PR Telemetry
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo_slice:
+        description: "Slice START:END into config/repos.json (e.g., 0:10, 10:20, 20:30, 30:40, 40:50)"
+        required: true
+        default: "0:10"
+        type: string
+      start_date:
+        description: "Backfill lower bound YYYY-MM-DD"
+        required: true
+        default: "2022-01-01"
+        type: string
+      force:
+        description: "Force re-backfill from page 1 even if marked complete in state.json"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: pr-telemetry-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch PR batch via GitHub GraphQL
+        env:
+          GH_PAT: ${{ secrets.GH_PAT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            EXTRA_ARGS="--force"
+          fi
+          python scripts/fetch_prs.py \
+            --mode backfill \
+            --start-date "${{ inputs.start_date }}" \
+            --repo-slice "${{ inputs.repo_slice }}" \
+            --workers 2 \
+            --max-runtime-seconds 18000 \
+            $EXTRA_ARGS
+
+      - name: Aggregate Parquet into dashboard metrics.json
+        run: python scripts/aggregate.py
+
+      - name: Commit and push updated Parquet and JSON artifacts
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/ docs/data/metrics.json
+          if git diff --cached --quiet; then
+            echo "No telemetry changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(data): backfill PR telemetry slice ${{ inputs.repo_slice }} from ${{ inputs.start_date }} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

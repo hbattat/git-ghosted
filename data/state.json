@@ -1,5 +1,5 @@
 {
-  "max_sync_date": "2026-12-01T00:29:21Z",
+  "max_sync_date": "2026-12-01T00:31:42Z",
   "repos": {
     "aio-libs/aiohttp": {
       "backfill_complete": true,
@@ -200,14 +200,14 @@
       "backfill_complete": true,
       "backfill_cursor": null,
       "backfill_head_synced_at": null,
-      "backfill_start_target": "2026-09-01",
+      "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-01T00:29:21Z",
-      "max_created_at": "2026-12-01T00:15:08Z",
-      "max_updated_at": "2026-12-01T00:27:22Z",
-      "min_created_at": "2026-09-01T00:40:11Z",
+      "last_synced_at": "2026-12-01T08:58:00Z",
+      "max_created_at": "2026-12-01T08:55:57Z",
+      "max_updated_at": "2026-12-01T09:32:01Z",
+      "min_created_at": "2022-01-01T01:27:53Z",
       "parquet_file": "data/repos/home-assistant__core.parquet",
-      "total_prs_stored": 11186
+      "total_prs_stored": 80259
     },
     "huggingface/transformers": {
       "backfill_complete": true,
@@ -561,5 +561,5 @@
       "total_prs_stored": 4749
     }
   },
-  "updated_at": "2026-12-01T08:57:38Z"
+  "updated_at": "2026-12-01T11:24:31Z"
 }

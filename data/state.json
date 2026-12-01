@@ -27,6 +27,19 @@
       "parquet_file": "data/repos/caddyserver__caddy.parquet",
       "total_prs_stored": 1835
     },
+    "dask/dask": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:43:52Z",
+      "max_created_at": "2026-12-01T00:29:46Z",
+      "max_updated_at": "2026-12-01T01:23:35Z",
+      "min_created_at": "2022-01-01T20:42:30Z",
+      "parquet_file": "data/repos/dask__dask.parquet",
+      "total_prs_stored": 2585
+    },
     "denoland/deno": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -131,6 +144,19 @@
       "parquet_file": "data/repos/gohugoio__hugo.parquet",
       "total_prs_stored": 3545
     },
+    "gradio-app/gradio": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T08:43:01Z",
+      "max_created_at": "2026-12-01T03:27:51Z",
+      "max_updated_at": "2026-12-01T08:34:59Z",
+      "min_created_at": "2022-01-05T02:13:44Z",
+      "parquet_file": "data/repos/gradio-app__gradio.parquet",
+      "total_prs_stored": 6695
+    },
     "grafana/grafana": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -183,6 +209,19 @@
       "parquet_file": "data/repos/home-assistant__core.parquet",
       "total_prs_stored": 11186
     },
+    "huggingface/transformers": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:46:58Z",
+      "max_created_at": "2026-12-01T06:40:52Z",
+      "max_updated_at": "2026-12-01T07:41:42Z",
+      "min_created_at": "2022-01-01T11:02:50Z",
+      "parquet_file": "data/repos/huggingface__transformers.parquet",
+      "total_prs_stored": 24116
+    },
     "istio/istio": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -222,6 +261,32 @@
       "parquet_file": "data/repos/microsoft__TypeScript.parquet",
       "total_prs_stored": 6374
     },
+    "mlflow/mlflow": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T08:24:04Z",
+      "max_created_at": "2026-12-01T08:08:01Z",
+      "max_updated_at": "2026-12-01T08:22:11Z",
+      "min_created_at": "2022-01-02T20:16:39Z",
+      "parquet_file": "data/repos/mlflow__mlflow.parquet",
+      "total_prs_stored": 18220
+    },
+    "numpy/numpy": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:32:44Z",
+      "max_created_at": "2026-12-01T06:54:46Z",
+      "max_updated_at": "2026-12-01T06:55:34Z",
+      "min_created_at": "2022-01-01T04:13:48Z",
+      "parquet_file": "data/repos/numpy__numpy.parquet",
+      "total_prs_stored": 8715
+    },
     "pallets/flask": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -234,6 +299,19 @@
       "min_created_at": "2022-01-01T16:03:49Z",
       "parquet_file": "data/repos/pallets__flask.parquet",
       "total_prs_stored": 826
+    },
+    "pandas-dev/pandas": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:18:32Z",
+      "max_created_at": "2026-12-01T07:00:50Z",
+      "max_updated_at": "2026-12-01T07:01:05Z",
+      "min_created_at": "2022-01-01T01:21:35Z",
+      "parquet_file": "data/repos/pandas-dev__pandas.parquet",
+      "total_prs_stored": 16882
     },
     "prettier/prettier": {
       "backfill_complete": true,
@@ -313,6 +391,19 @@
       "parquet_file": "data/repos/python__cpython.parquet",
       "total_prs_stored": 50717
     },
+    "ray-project/ray": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:47:49Z",
+      "max_created_at": "2026-12-01T07:42:47Z",
+      "max_updated_at": "2026-12-01T07:42:52Z",
+      "min_created_at": "2022-01-01T00:59:05Z",
+      "parquet_file": "data/repos/ray-project__ray.parquet",
+      "total_prs_stored": 32478
+    },
     "redis/redis": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -338,6 +429,19 @@
       "min_created_at": "2022-01-01T04:22:16Z",
       "parquet_file": "data/repos/rust-lang__rust.parquet",
       "total_prs_stored": 51005
+    },
+    "scikit-learn/scikit-learn": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "AI/ML & Data",
+      "last_synced_at": "2026-12-01T07:18:32Z",
+      "max_created_at": "2026-11-30T18:28:18Z",
+      "max_updated_at": "2026-12-01T02:30:09Z",
+      "min_created_at": "2022-01-01T04:32:09Z",
+      "parquet_file": "data/repos/scikit-learn__scikit-learn.parquet",
+      "total_prs_stored": 9319
     },
     "scrapy/scrapy": {
       "backfill_complete": true,
@@ -457,5 +561,5 @@
       "total_prs_stored": 4749
     }
   },
-  "updated_at": "2026-12-01T07:18:03Z"
+  "updated_at": "2026-12-01T08:57:38Z"
 }

@@ -23,7 +23,7 @@ permissions:
 jobs:
   refresh-and-build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,7 +47,9 @@ jobs:
           LOOKBACK="${{ inputs.lookback_days || '45' }}"
           python scripts/fetch_prs.py \
             --mode incremental \
-            --lookback-days "${LOOKBACK}"
+            --lookback-days "${LOOKBACK}" \
+            --workers 2 \
+            --max-sleep-seconds 3700
 
       - name: Recompute DuckDB aggregations
         run: python scripts/aggregate.py

@@ -555,7 +555,7 @@ def execute_graphql_page(
     page_size: int,
     cursor: str | None,
     order_field: str,
-    max_retries: int = 6,
+    max_retries: int = 8,
 ) -> tuple[dict[str, Any], int, float, bool]:
     """Execute one GraphQL request with backoff and return (data, effective_ps, latency_s, shrank)."""
     current_page_size = page_size
@@ -598,20 +598,21 @@ def execute_graphql_page(
             if retry_after and retry_after.isdigit():
                 sleep_s = float(retry_after) + 1.0
             else:
-                sleep_s = min(90.0, (2**attempt) + random.uniform(0.5, 2.0))
+                sleep_s = min(90.0, (2 ** min(attempt, 5)) + random.uniform(0.5, 2.0))
 
-            if resp.status_code in (502, 504) and current_page_size > 20:
-                current_page_size = max(20, current_page_size // 2)
+            if resp.status_code in (502, 504) and current_page_size > 5:
+                current_page_size = max(5, current_page_size // 2)
                 shrank = True
                 coordinator.inc_stat("adaptive_page_shrinks")
                 print(
                     f"  [WARN] HTTP {resp.status_code} on {owner}/{name}; "
-                    f"shrinking pageSize -> {current_page_size} and retrying in {sleep_s:.1f}s",
+                    f"shrinking pageSize -> {current_page_size} and retrying in {sleep_s:.1f}s "
+                    f"(attempt {attempt}/{max_retries})",
                     flush=True,
                 )
             else:
                 print(
-                    f"  [WARN] HTTP {resp.status_code} on {owner}/{name}; "
+                    f"  [WARN] HTTP {resp.status_code} on {owner}/{name} (ps={current_page_size}); "
                     f"retrying in {sleep_s:.1f}s (attempt {attempt}/{max_retries})",
                     flush=True,
                 )
@@ -628,18 +629,19 @@ def execute_graphql_page(
             payload = resp.json()
         except ValueError as exc:
             coordinator.inc_stat("http_retries")
-            if current_page_size > 20:
-                current_page_size = max(20, current_page_size // 2)
+            if current_page_size > 5:
+                current_page_size = max(5, current_page_size // 2)
                 shrank = True
                 coordinator.inc_stat("adaptive_page_shrinks")
             if attempt == max_retries:
                 raise RuntimeError(
                     f"Empty/truncated HTTP 200 GraphQL body on {owner}/{name} after {max_retries} attempts"
                 ) from exc
-            sleep_s = min(45.0, (2**attempt) + random.uniform(0.4, 1.4))
+            sleep_s = min(45.0, (2 ** min(attempt, 5)) + random.uniform(0.4, 1.4))
             print(
                 f"  [WARN] Truncated HTTP 200 body on {owner}/{name}; "
-                f"shrinking pageSize -> {current_page_size} and retrying in {sleep_s:.1f}s",
+                f"shrinking pageSize -> {current_page_size} and retrying in {sleep_s:.1f}s "
+                f"(attempt {attempt}/{max_retries})",
                 flush=True,
             )
             time.sleep(sleep_s)
@@ -648,14 +650,16 @@ def execute_graphql_page(
         if "errors" in payload and not payload.get("data"):
             coordinator.inc_stat("graphql_errors")
             err_msg = json.dumps(payload["errors"])[:300]
-            if current_page_size > 15 and attempt < max_retries:
-                current_page_size = max(15, current_page_size // 2)
-                shrank = True
-                coordinator.inc_stat("adaptive_page_shrinks")
-                sleep_s = min(45.0, (2**attempt) + random.uniform(0.5, 1.5))
+            if attempt < max_retries:
+                if current_page_size > 5:
+                    current_page_size = max(5, current_page_size // 2)
+                    shrank = True
+                    coordinator.inc_stat("adaptive_page_shrinks")
+                sleep_s = min(60.0, (2 ** min(attempt, 5)) + random.uniform(0.5, 2.0))
                 print(
                     f"  [WARN] GraphQL error on {owner}/{name}: {err_msg}; "
-                    f"shrinking pageSize -> {current_page_size} in {sleep_s:.1f}s",
+                    f"retrying at pageSize={current_page_size} in {sleep_s:.1f}s "
+                    f"(attempt {attempt}/{max_retries})",
                     flush=True,
                 )
                 time.sleep(sleep_s)
@@ -808,7 +812,13 @@ def sync_single_repo(
     pending_truncated: list[int] = []
     repo_pages = 0
     repo_points = 0
-    repo_page_size = args.page_size
+    known_rows = int(repo_state.get("total_prs_stored") or 0)
+    max_repo_ps = (
+        min(args.page_size, 25)
+        if (args.mode == "incremental" and known_rows >= 25000)
+        else args.page_size
+    )
+    repo_page_size = max_repo_ps
     fast_streak = 0
     reached_cutoff = False
     early_stop = False
@@ -828,15 +838,16 @@ def sync_single_repo(
 
             if shrank:
                 repo_page_size = effective_ps
+                max_repo_ps = max(15, min(max_repo_ps, max(effective_ps + 5, int(max_repo_ps * 0.8))))
                 fast_streak = 0
-            elif latency_s > 7.0 and repo_page_size > 25:
+            elif latency_s > 7.0 and repo_page_size > 15:
                 # Proactive AIMD backoff before hitting GitHub's 10s 502 timeout
-                repo_page_size = max(25, int(repo_page_size * 0.7))
+                repo_page_size = max(15, int(repo_page_size * 0.7))
                 fast_streak = 0
             elif latency_s < 4.5:
                 fast_streak += 1
-                if fast_streak >= 8 and repo_page_size < args.page_size:
-                    repo_page_size = min(args.page_size, repo_page_size + 10)
+                if fast_streak >= 8 and repo_page_size < max_repo_ps:
+                    repo_page_size = min(max_repo_ps, repo_page_size + 5)
                     fast_streak = 0
             else:
                 fast_streak = 0
@@ -1150,8 +1161,33 @@ def main() -> int:
         "User-Agent": "oss-pr-triage-tracker/1.1",
     }
 
+    # In incremental mode, spread >=25k-PR monorepos evenly across the queue so two giant
+    # repos (e.g., home-assistant/core and microsoft/vscode) do not hammer GraphQL CPU simultaneously.
+    if args.mode == "incremental" and len(cohort) > 2:
+        heavy = [
+            item
+            for item in cohort
+            if int((state["repos"].get(item[0]) or {}).get("total_prs_stored") or 0) >= 25000
+        ]
+        light = [
+            item
+            for item in cohort
+            if int((state["repos"].get(item[0]) or {}).get("total_prs_stored") or 0) < 25000
+        ]
+        if heavy and light:
+            interleaved: list[tuple[str, str]] = []
+            step = max(1, len(light) // len(heavy))
+            l_idx = 0
+            for h_item in heavy:
+                interleaved.append(h_item)
+                interleaved.extend(light[l_idx : l_idx + step])
+                l_idx += step
+            interleaved.extend(light[l_idx:])
+            cohort = interleaved
+
+    failed_repos: list[tuple[int, str, str, Exception]] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = [
+        future_to_item = {
             pool.submit(
                 sync_single_repo,
                 idx,
@@ -1164,11 +1200,50 @@ def main() -> int:
                 headers,
                 bot_classifier,
                 coordinator,
-            )
+            ): (idx, repo, ecosystem)
             for idx, (repo, ecosystem) in enumerate(cohort, start=1)
-        ]
-        for fut in as_completed(futures):
-            fut.result()
+        }
+        for fut in as_completed(future_to_item):
+            idx, repo, ecosystem = future_to_item[fut]
+            try:
+                fut.result()
+            except Exception as exc:  # noqa: BLE001
+                print(
+                    f"[WARN] {repo} failed during concurrent pass ({exc}); queuing conservative solo retry...",
+                    flush=True,
+                )
+                failed_repos.append((idx, repo, ecosystem, exc))
+
+    if failed_repos and not coordinator.stop_event.is_set():
+        conservative_args = argparse.Namespace(**vars(args))
+        conservative_args.page_size = min(args.page_size, 15)
+        still_failed: list[tuple[str, Exception]] = []
+        for idx, repo, ecosystem, _ in failed_repos:
+            if coordinator.stop_event.is_set():
+                break
+            print(
+                f"[SOLO_RETRY] Retrying {repo} sequentially with conservative pageSize={conservative_args.page_size}...",
+                flush=True,
+            )
+            try:
+                sync_single_repo(
+                    idx,
+                    len(cohort),
+                    repo,
+                    ecosystem,
+                    conservative_args,
+                    cutoff_dt,
+                    order_field,
+                    headers,
+                    bot_classifier,
+                    coordinator,
+                )
+            except Exception as exc:  # noqa: BLE001
+                print(f"[ERROR] Solo retry also failed for {repo}: {exc}", flush=True)
+                still_failed.append((repo, exc))
+        if still_failed:
+            repos_str = ", ".join(f"{r} ({e})" for r, e in still_failed)
+            raise RuntimeError(f"Sync failed after solo retry for: {repos_str}")
 
     elapsed = time.perf_counter() - run_started
     s = coordinator.stats

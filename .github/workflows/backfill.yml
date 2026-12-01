@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       repo_slice:
-        description: "Slice START:END into config/repos.json (e.g., 0:10, 10:20, 20:30, 30:40, 40:50)"
+        description: "Slice START:END (e.g., 0:10) or 'all' to run all 50 repos across sequential volume-balanced jobs"
         required: true
-        default: "0:10"
+        default: "all"
         type: string
       start_date:
         description: "Backfill lower bound YYYY-MM-DD"
@@ -25,15 +25,39 @@ concurrency:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 jobs:
-  backfill:
+  plan-slices:
     runs-on: ubuntu-latest
-    timeout-minutes: 330
+    outputs:
+      slices: ${{ steps.compute.outputs.slices }}
     steps:
-      - name: Checkout repository
+      - name: Compute volume-balanced slice plan
+        id: compute
+        run: |
+          INPUT_SLICE="${{ inputs.repo_slice }}"
+          if [ "$INPUT_SLICE" = "all" ] || [ "$INPUT_SLICE" = "0:50" ]; then
+            echo 'slices=["0:8","8:12","12:18","18:24","24:28","28:34","34:42","42:43","43:46","46:50"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "slices=[\"$INPUT_SLICE\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  backfill:
+    needs: plan-slices
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        slice: ${{ fromJson(needs.plan-slices.outputs.slices) }}
+    steps:
+      - name: Checkout latest main
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 1
 
       - name: Set up Python 3.12
@@ -45,7 +69,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Fetch PR batch via GitHub GraphQL
+      - name: Fetch PR batch (${{ matrix.slice }}) via GitHub GraphQL
         env:
           GH_PAT: ${{ secrets.GH_PAT }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -57,9 +81,10 @@ jobs:
           python scripts/fetch_prs.py \
             --mode backfill \
             --start-date "${{ inputs.start_date }}" \
-            --repo-slice "${{ inputs.repo_slice }}" \
+            --repo-slice "${{ matrix.slice }}" \
             --workers 2 \
-            --max-runtime-seconds 18000 \
+            --max-sleep-seconds 3700 \
+            --max-runtime-seconds 18600 \
             $EXTRA_ARGS
 
       - name: Aggregate Parquet into dashboard metrics.json
@@ -74,6 +99,32 @@ jobs:
             echo "No telemetry changes to commit."
             exit 0
           fi
-          git commit -m "chore(data): backfill PR telemetry slice ${{ inputs.repo_slice }} from ${{ inputs.start_date }} [skip ci]"
+          git commit -m "chore(data): backfill PR telemetry slice ${{ matrix.slice }} from ${{ inputs.start_date }} [skip ci]"
           git pull --rebase origin main
           git push origin HEAD:main
+
+  deploy-pages:
+    if: always()
+    needs: backfill
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ artifact for GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

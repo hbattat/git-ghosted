@@ -261,6 +261,19 @@
       "parquet_file": "data/repos/microsoft__TypeScript.parquet",
       "total_prs_stored": 6374
     },
+    "microsoft/vscode": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Apps & DevTools",
+      "last_synced_at": "2026-12-01T11:24:49Z",
+      "max_created_at": "2026-12-01T11:05:15Z",
+      "max_updated_at": "2026-12-01T11:23:28Z",
+      "min_created_at": "2022-01-01T08:08:17Z",
+      "parquet_file": "data/repos/microsoft__vscode.parquet",
+      "total_prs_stored": 63411
+    },
     "mlflow/mlflow": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -274,6 +287,19 @@
       "parquet_file": "data/repos/mlflow__mlflow.parquet",
       "total_prs_stored": 18220
     },
+    "neovim/neovim": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Apps & DevTools",
+      "last_synced_at": "2026-12-01T11:24:49Z",
+      "max_created_at": "2026-12-01T10:40:37Z",
+      "max_updated_at": "2026-12-01T11:00:42Z",
+      "min_created_at": "2022-01-01T01:44:27Z",
+      "parquet_file": "data/repos/neovim__neovim.parquet",
+      "total_prs_stored": 17339
+    },
     "numpy/numpy": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -286,6 +312,19 @@
       "min_created_at": "2022-01-01T04:13:48Z",
       "parquet_file": "data/repos/numpy__numpy.parquet",
       "total_prs_stored": 8715
+    },
+    "obsproject/obs-studio": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Apps & DevTools",
+      "last_synced_at": "2026-12-01T11:52:56Z",
+      "max_created_at": "2026-11-30T09:34:00Z",
+      "max_updated_at": "2026-12-01T09:21:56Z",
+      "min_created_at": "2022-01-01T12:21:42Z",
+      "parquet_file": "data/repos/obsproject__obs-studio.parquet",
+      "total_prs_stored": 4551
     },
     "pallets/flask": {
       "backfill_complete": true,
@@ -561,5 +600,5 @@
       "total_prs_stored": 4749
     }
   },
-  "updated_at": "2026-12-01T11:24:31Z"
+  "updated_at": "2026-12-01T13:41:20Z"
 }

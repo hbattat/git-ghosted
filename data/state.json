@@ -14,6 +14,32 @@
       "parquet_file": "data/repos/aio-libs__aiohttp.parquet",
       "total_prs_stored": 7007
     },
+    "caddyserver/caddy": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T03:13:54Z",
+      "max_created_at": "2026-11-30T21:25:31Z",
+      "max_updated_at": "2026-11-30T21:25:31Z",
+      "min_created_at": "2022-01-04T10:19:20Z",
+      "parquet_file": "data/repos/caddyserver__caddy.parquet",
+      "total_prs_stored": 1835
+    },
+    "denoland/deno": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T02:54:31Z",
+      "max_created_at": "2026-11-30T13:29:59Z",
+      "max_updated_at": "2026-11-30T21:55:18Z",
+      "min_created_at": "2022-01-02T00:30:20Z",
+      "parquet_file": "data/repos/denoland__deno.parquet",
+      "total_prs_stored": 13091
+    },
     "encode/httpx": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -65,6 +91,19 @@
       "min_created_at": "2022-01-01T14:06:18Z",
       "parquet_file": "data/repos/fastapi__fastapi.parquet",
       "total_prs_stored": 5207
+    },
+    "gohugoio/hugo": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T03:16:39Z",
+      "max_created_at": "2026-11-30T19:26:12Z",
+      "max_updated_at": "2026-11-30T19:26:12Z",
+      "min_created_at": "2022-01-02T00:21:37Z",
+      "parquet_file": "data/repos/gohugoio__hugo.parquet",
+      "total_prs_stored": 3545
     },
     "home-assistant/core": {
       "backfill_complete": true,
@@ -170,6 +209,19 @@
       "parquet_file": "data/repos/python__cpython.parquet",
       "total_prs_stored": 50717
     },
+    "rust-lang/rust": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T02:50:42Z",
+      "max_created_at": "2026-12-01T02:21:01Z",
+      "max_updated_at": "2026-12-01T02:50:27Z",
+      "min_created_at": "2022-01-01T04:22:16Z",
+      "parquet_file": "data/repos/rust-lang__rust.parquet",
+      "total_prs_stored": 51005
+    },
     "scrapy/scrapy": {
       "backfill_complete": true,
       "backfill_cursor": null,
@@ -182,6 +234,19 @@
       "min_created_at": "2022-01-07T04:52:18Z",
       "parquet_file": "data/repos/scrapy__scrapy.parquet",
       "total_prs_stored": 2343
+    },
+    "serde-rs/serde": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T02:53:55Z",
+      "max_created_at": "2026-11-28T15:30:36Z",
+      "max_updated_at": "2026-11-30T19:27:44Z",
+      "min_created_at": "2022-01-01T12:43:32Z",
+      "parquet_file": "data/repos/serde-rs__serde.parquet",
+      "total_prs_stored": 410
     },
     "sveltejs/svelte": {
       "backfill_complete": true,
@@ -208,6 +273,19 @@
       "min_created_at": "2022-01-03T10:08:09Z",
       "parquet_file": "data/repos/tailwindlabs__tailwindcss.parquet",
       "total_prs_stored": 3043
+    },
+    "tokio-rs/tokio": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Systems (Rust/Go/C++)",
+      "last_synced_at": "2026-12-01T02:50:42Z",
+      "max_created_at": "2026-12-01T00:41:24Z",
+      "max_updated_at": "2026-12-01T02:47:53Z",
+      "min_created_at": "2022-01-03T13:56:17Z",
+      "parquet_file": "data/repos/tokio-rs__tokio.parquet",
+      "total_prs_stored": 2632
     },
     "vercel/next.js": {
       "backfill_complete": true,
@@ -249,5 +327,5 @@
       "total_prs_stored": 4749
     }
   },
-  "updated_at": "2026-12-01T02:50:25Z"
+  "updated_at": "2026-12-01T04:21:36Z"
 }

@@ -1,18 +1,44 @@
 {
   "max_sync_date": "2026-12-01T00:29:21Z",
   "repos": {
+    "aio-libs/aiohttp": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:43:22Z",
+      "max_created_at": "2026-11-30T12:10:46Z",
+      "max_updated_at": "2026-12-01T00:41:52Z",
+      "min_created_at": "2022-01-02T18:06:32Z",
+      "parquet_file": "data/repos/aio-libs__aiohttp.parquet",
+      "total_prs_stored": 7007
+    },
+    "encode/httpx": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:43:46Z",
+      "max_created_at": "2026-11-30T04:26:38Z",
+      "max_updated_at": "2026-11-30T18:01:33Z",
+      "min_created_at": "2022-01-01T16:03:31Z",
+      "parquet_file": "data/repos/encode__httpx.parquet",
+      "total_prs_stored": 773
+    },
     "fastapi/fastapi": {
       "backfill_complete": true,
       "backfill_cursor": null,
       "backfill_head_synced_at": null,
-      "backfill_start_target": "2026-09-01",
+      "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-01T00:29:21Z",
+      "last_synced_at": "2026-12-01T00:31:42Z",
       "max_created_at": "2026-11-30T10:01:17Z",
       "max_updated_at": "2026-11-30T10:56:50Z",
-      "min_created_at": "2026-09-01T06:14:04Z",
+      "min_created_at": "2022-01-01T14:06:18Z",
       "parquet_file": "data/repos/fastapi__fastapi.parquet",
-      "total_prs_stored": 387
+      "total_prs_stored": 5207
     },
     "home-assistant/core": {
       "backfill_complete": true,
@@ -26,7 +52,72 @@
       "min_created_at": "2026-09-01T00:40:11Z",
       "parquet_file": "data/repos/home-assistant__core.parquet",
       "total_prs_stored": 11186
+    },
+    "pallets/flask": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:38:39Z",
+      "max_created_at": "2026-10-30T15:04:26Z",
+      "max_updated_at": "2026-11-24T16:15:45Z",
+      "min_created_at": "2022-01-01T16:03:49Z",
+      "parquet_file": "data/repos/pallets__flask.parquet",
+      "total_prs_stored": 826
+    },
+    "pydantic/pydantic": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:31:42Z",
+      "max_created_at": "2026-11-30T08:58:04Z",
+      "max_updated_at": "2026-11-30T09:08:08Z",
+      "min_created_at": "2022-01-03T20:19:43Z",
+      "parquet_file": "data/repos/pydantic__pydantic.parquet",
+      "total_prs_stored": 4663
+    },
+    "pytest-dev/pytest": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:38:08Z",
+      "max_created_at": "2026-11-30T22:27:53Z",
+      "max_updated_at": "2026-11-30T23:49:31Z",
+      "min_created_at": "2022-01-01T19:48:47Z",
+      "parquet_file": "data/repos/pytest-dev__pytest.parquet",
+      "total_prs_stored": 3500
+    },
+    "python-poetry/poetry": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:39:53Z",
+      "max_created_at": "2026-11-30T05:54:00Z",
+      "max_updated_at": "2026-11-30T21:47:32Z",
+      "min_created_at": "2022-01-01T17:00:38Z",
+      "parquet_file": "data/repos/python-poetry__poetry.parquet",
+      "total_prs_stored": 2318
+    },
+    "scrapy/scrapy": {
+      "backfill_complete": true,
+      "backfill_cursor": null,
+      "backfill_head_synced_at": null,
+      "backfill_start_target": "2022-01-01",
+      "ecosystem": "Python",
+      "last_synced_at": "2026-12-01T00:44:50Z",
+      "max_created_at": "2026-11-30T21:07:34Z",
+      "max_updated_at": "2026-11-30T21:07:34Z",
+      "min_created_at": "2022-01-07T04:52:18Z",
+      "parquet_file": "data/repos/scrapy__scrapy.parquet",
+      "total_prs_stored": 2343
     }
   },
-  "updated_at": "2026-12-01T00:30:23Z"
+  "updated_at": "2026-12-01T00:53:24Z"
 }

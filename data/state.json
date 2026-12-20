@@ -1,5 +1,5 @@
 {
-  "max_sync_date": "2026-12-13T18:52:06Z",
+  "max_sync_date": "2026-12-20T09:55:55Z",
   "repos": {
     "aio-libs/aiohttp": {
       "backfill_complete": true,
@@ -7,12 +7,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:57:13Z",
-      "max_created_at": "2026-12-13T18:02:28Z",
-      "max_updated_at": "2026-12-13T18:36:40Z",
+      "last_synced_at": "2026-12-20T10:00:24Z",
+      "max_created_at": "2026-12-20T08:52:23Z",
+      "max_updated_at": "2026-12-20T09:58:42Z",
       "min_created_at": "2022-01-02T18:06:32Z",
       "parquet_file": "data/repos/aio-libs__aiohttp.parquet",
-      "total_prs_stored": 7176
+      "total_prs_stored": 7311
     },
     "caddyserver/caddy": {
       "backfill_complete": true,
@@ -20,12 +20,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:08:07Z",
-      "max_created_at": "2026-12-13T05:31:33Z",
-      "max_updated_at": "2026-12-13T05:37:39Z",
+      "last_synced_at": "2026-12-20T10:07:49Z",
+      "max_created_at": "2026-12-20T09:44:35Z",
+      "max_updated_at": "2026-12-20T09:47:34Z",
       "min_created_at": "2022-01-04T10:19:20Z",
       "parquet_file": "data/repos/caddyserver__caddy.parquet",
-      "total_prs_stored": 1876
+      "total_prs_stored": 1897
     },
     "dask/dask": {
       "backfill_complete": true,
@@ -33,12 +33,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:18:11Z",
-      "max_created_at": "2026-12-13T18:45:54Z",
-      "max_updated_at": "2026-12-13T19:10:42Z",
+      "last_synced_at": "2026-12-20T10:20:34Z",
+      "max_created_at": "2026-12-19T20:44:54Z",
+      "max_updated_at": "2026-12-20T07:31:35Z",
       "min_created_at": "2022-01-01T20:42:30Z",
       "parquet_file": "data/repos/dask__dask.parquet",
-      "total_prs_stored": 2636
+      "total_prs_stored": 2660
     },
     "denoland/deno": {
       "backfill_complete": true,
@@ -46,12 +46,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:07:59Z",
-      "max_created_at": "2026-12-13T15:32:09Z",
-      "max_updated_at": "2026-12-13T15:32:09Z",
+      "last_synced_at": "2026-12-20T10:07:17Z",
+      "max_created_at": "2026-12-20T09:54:20Z",
+      "max_updated_at": "2026-12-20T09:56:13Z",
       "min_created_at": "2022-01-02T00:30:20Z",
       "parquet_file": "data/repos/denoland__deno.parquet",
-      "total_prs_stored": 13147
+      "total_prs_stored": 13167
     },
     "encode/httpx": {
       "backfill_complete": true,
@@ -59,12 +59,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:57:17Z",
-      "max_created_at": "2026-12-13T17:20:22Z",
-      "max_updated_at": "2026-12-13T18:39:51Z",
+      "last_synced_at": "2026-12-20T10:00:43Z",
+      "max_created_at": "2026-12-20T05:41:12Z",
+      "max_updated_at": "2026-12-20T09:55:14Z",
       "min_created_at": "2022-01-01T16:03:31Z",
       "parquet_file": "data/repos/encode__httpx.parquet",
-      "total_prs_stored": 812
+      "total_prs_stored": 841
     },
     "envoyproxy/envoy": {
       "backfill_complete": true,
@@ -72,12 +72,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:13:29Z",
-      "max_created_at": "2026-12-13T17:28:45Z",
-      "max_updated_at": "2026-12-13T18:55:57Z",
+      "last_synced_at": "2026-12-20T10:14:00Z",
+      "max_created_at": "2026-12-20T02:38:17Z",
+      "max_updated_at": "2026-12-20T10:04:45Z",
       "min_created_at": "2022-01-03T17:11:24Z",
       "parquet_file": "data/repos/envoyproxy__envoy.parquet",
-      "total_prs_stored": 22759
+      "total_prs_stored": 22951
     },
     "eslint/eslint": {
       "backfill_complete": true,
@@ -85,12 +85,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T19:03:19Z",
-      "max_created_at": "2026-12-13T05:22:32Z",
-      "max_updated_at": "2026-12-13T15:44:18Z",
+      "last_synced_at": "2026-12-20T10:06:09Z",
+      "max_created_at": "2026-12-19T05:54:38Z",
+      "max_updated_at": "2026-12-19T22:31:42Z",
       "min_created_at": "2022-01-01T11:16:09Z",
       "parquet_file": "data/repos/eslint__eslint.parquet",
-      "total_prs_stored": 3083
+      "total_prs_stored": 3104
     },
     "facebook/react": {
       "backfill_complete": true,
@@ -98,12 +98,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T18:57:50Z",
-      "max_created_at": "2026-12-13T17:08:36Z",
-      "max_updated_at": "2026-12-13T18:36:17Z",
+      "last_synced_at": "2026-12-20T10:01:05Z",
+      "max_created_at": "2026-12-20T10:00:10Z",
+      "max_updated_at": "2026-12-20T10:00:10Z",
       "min_created_at": "2022-01-02T18:02:01Z",
       "parquet_file": "data/repos/facebook__react.parquet",
-      "total_prs_stored": 9321
+      "total_prs_stored": 9405
     },
     "fastapi/fastapi": {
       "backfill_complete": true,
@@ -111,12 +111,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:52:06Z",
-      "max_created_at": "2026-12-13T16:23:57Z",
-      "max_updated_at": "2026-12-13T17:00:22Z",
+      "last_synced_at": "2026-12-20T09:55:55Z",
+      "max_created_at": "2026-12-19T19:07:10Z",
+      "max_updated_at": "2026-12-19T19:40:16Z",
       "min_created_at": "2022-01-01T14:06:18Z",
       "parquet_file": "data/repos/fastapi__fastapi.parquet",
-      "total_prs_stored": 5267
+      "total_prs_stored": 5320
     },
     "godotengine/godot": {
       "backfill_complete": true,
@@ -124,12 +124,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:00:58Z",
-      "max_created_at": "2026-12-13T17:57:06Z",
-      "max_updated_at": "2026-12-13T18:50:46Z",
+      "last_synced_at": "2026-12-20T10:04:27Z",
+      "max_created_at": "2026-12-20T09:36:58Z",
+      "max_updated_at": "2026-12-20T09:36:59Z",
       "min_created_at": "2022-01-01T01:29:09Z",
       "parquet_file": "data/repos/godotengine__godot.parquet",
-      "total_prs_stored": 36065
+      "total_prs_stored": 36229
     },
     "gohugoio/hugo": {
       "backfill_complete": true,
@@ -137,12 +137,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:08:26Z",
-      "max_created_at": "2026-12-13T18:13:19Z",
-      "max_updated_at": "2026-12-13T18:13:19Z",
+      "last_synced_at": "2026-12-20T10:10:14Z",
+      "max_created_at": "2026-12-20T09:54:20Z",
+      "max_updated_at": "2026-12-20T10:02:15Z",
       "min_created_at": "2022-01-02T00:21:37Z",
       "parquet_file": "data/repos/gohugoio__hugo.parquet",
-      "total_prs_stored": 3593
+      "total_prs_stored": 3616
     },
     "gradio-app/gradio": {
       "backfill_complete": true,
@@ -150,12 +150,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:30:44Z",
-      "max_created_at": "2026-12-11T06:33:01Z",
-      "max_updated_at": "2026-12-13T00:26:05Z",
+      "last_synced_at": "2026-12-20T10:32:24Z",
+      "max_created_at": "2026-12-18T18:30:08Z",
+      "max_updated_at": "2026-12-19T22:10:57Z",
       "min_created_at": "2022-01-05T02:13:44Z",
       "parquet_file": "data/repos/gradio-app__gradio.parquet",
-      "total_prs_stored": 6712
+      "total_prs_stored": 6723
     },
     "grafana/grafana": {
       "backfill_complete": true,
@@ -163,12 +163,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:08:18Z",
-      "max_created_at": "2026-12-13T11:30:58Z",
-      "max_updated_at": "2026-12-13T19:06:00Z",
+      "last_synced_at": "2026-12-20T10:07:57Z",
+      "max_created_at": "2026-12-20T05:44:38Z",
+      "max_updated_at": "2026-12-20T08:39:43Z",
       "min_created_at": "2022-01-02T22:28:51Z",
       "parquet_file": "data/repos/grafana__grafana.parquet",
-      "total_prs_stored": 70524
+      "total_prs_stored": 71000
     },
     "hashicorp/terraform": {
       "backfill_complete": true,
@@ -176,12 +176,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:10:10Z",
-      "max_created_at": "2026-12-11T15:23:47Z",
-      "max_updated_at": "2026-12-11T15:23:47Z",
+      "last_synced_at": "2026-12-20T10:12:15Z",
+      "max_created_at": "2026-12-20T10:09:37Z",
+      "max_updated_at": "2026-12-20T10:09:38Z",
       "min_created_at": "2022-01-01T15:07:35Z",
       "parquet_file": "data/repos/hashicorp__terraform.parquet",
-      "total_prs_stored": 5295
+      "total_prs_stored": 5310
     },
     "helm/helm": {
       "backfill_complete": true,
@@ -189,12 +189,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:13:07Z",
-      "max_created_at": "2026-12-13T15:57:22Z",
-      "max_updated_at": "2026-12-13T18:55:46Z",
+      "last_synced_at": "2026-12-20T10:13:36Z",
+      "max_created_at": "2026-12-19T19:57:12Z",
+      "max_updated_at": "2026-12-20T09:36:12Z",
       "min_created_at": "2022-01-01T01:21:01Z",
       "parquet_file": "data/repos/helm__helm.parquet",
-      "total_prs_stored": 3142
+      "total_prs_stored": 3194
     },
     "home-assistant/core": {
       "backfill_complete": true,
@@ -202,12 +202,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:16:01Z",
-      "max_created_at": "2026-12-13T19:14:05Z",
-      "max_updated_at": "2026-12-13T19:14:14Z",
+      "last_synced_at": "2026-12-20T10:16:10Z",
+      "max_created_at": "2026-12-20T10:15:11Z",
+      "max_updated_at": "2026-12-20T10:15:58Z",
       "min_created_at": "2022-01-01T01:27:53Z",
       "parquet_file": "data/repos/home-assistant__core.parquet",
-      "total_prs_stored": 82016
+      "total_prs_stored": 82818
     },
     "huggingface/transformers": {
       "backfill_complete": true,
@@ -215,12 +215,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:28:22Z",
-      "max_created_at": "2026-12-13T17:30:53Z",
-      "max_updated_at": "2026-12-13T18:56:19Z",
+      "last_synced_at": "2026-12-20T10:30:32Z",
+      "max_created_at": "2026-12-20T09:24:56Z",
+      "max_updated_at": "2026-12-20T10:04:28Z",
       "min_created_at": "2022-01-01T11:02:50Z",
       "parquet_file": "data/repos/huggingface__transformers.parquet",
-      "total_prs_stored": 24537
+      "total_prs_stored": 24717
     },
     "istio/istio": {
       "backfill_complete": true,
@@ -228,12 +228,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:15:06Z",
-      "max_created_at": "2026-12-13T03:09:03Z",
-      "max_updated_at": "2026-12-13T19:14:37Z",
+      "last_synced_at": "2026-12-20T10:14:59Z",
+      "max_created_at": "2026-12-20T03:02:27Z",
+      "max_updated_at": "2026-12-20T08:37:23Z",
       "min_created_at": "2022-01-01T00:19:03Z",
       "parquet_file": "data/repos/istio__istio.parquet",
-      "total_prs_stored": 17967
+      "total_prs_stored": 18119
     },
     "jupyterlab/jupyterlab": {
       "backfill_complete": true,
@@ -241,12 +241,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:34:48Z",
-      "max_created_at": "2026-12-13T18:46:23Z",
-      "max_updated_at": "2026-12-13T19:06:15Z",
+      "last_synced_at": "2026-12-20T10:36:29Z",
+      "max_created_at": "2026-12-20T05:13:06Z",
+      "max_updated_at": "2026-12-20T09:01:41Z",
       "min_created_at": "2022-01-03T20:38:02Z",
       "parquet_file": "data/repos/jupyterlab__jupyterlab.parquet",
-      "total_prs_stored": 5029
+      "total_prs_stored": 5064
     },
     "kubernetes/kubernetes": {
       "backfill_complete": true,
@@ -254,12 +254,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:04:01Z",
-      "max_created_at": "2026-12-13T15:33:30Z",
-      "max_updated_at": "2026-12-13T17:44:32Z",
+      "last_synced_at": "2026-12-20T10:06:52Z",
+      "max_created_at": "2026-12-20T06:40:51Z",
+      "max_updated_at": "2026-12-20T09:55:25Z",
       "min_created_at": "2022-01-01T00:59:12Z",
       "parquet_file": "data/repos/kubernetes__kubernetes.parquet",
-      "total_prs_stored": 26753
+      "total_prs_stored": 26965
     },
     "microsoft/TypeScript": {
       "backfill_complete": true,
@@ -267,12 +267,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T18:59:57Z",
-      "max_created_at": "2026-12-13T14:38:11Z",
-      "max_updated_at": "2026-12-13T18:21:41Z",
+      "last_synced_at": "2026-12-20T10:03:25Z",
+      "max_created_at": "2026-12-20T05:28:14Z",
+      "max_updated_at": "2026-12-20T05:30:46Z",
       "min_created_at": "2022-01-02T05:33:17Z",
       "parquet_file": "data/repos/microsoft__TypeScript.parquet",
-      "total_prs_stored": 6510
+      "total_prs_stored": 6541
     },
     "microsoft/vscode": {
       "backfill_complete": true,
@@ -280,12 +280,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:18:27Z",
-      "max_created_at": "2026-12-13T18:07:54Z",
-      "max_updated_at": "2026-12-13T19:18:14Z",
+      "last_synced_at": "2026-12-20T10:21:02Z",
+      "max_created_at": "2026-12-20T09:25:33Z",
+      "max_updated_at": "2026-12-20T09:53:59Z",
       "min_created_at": "2022-01-01T08:08:17Z",
       "parquet_file": "data/repos/microsoft__vscode.parquet",
-      "total_prs_stored": 64431
+      "total_prs_stored": 65063
     },
     "mlflow/mlflow": {
       "backfill_complete": true,
@@ -293,12 +293,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:29:46Z",
-      "max_created_at": "2026-12-13T18:57:20Z",
-      "max_updated_at": "2026-12-13T19:25:44Z",
+      "last_synced_at": "2026-12-20T10:31:18Z",
+      "max_created_at": "2026-12-20T10:11:54Z",
+      "max_updated_at": "2026-12-20T10:20:32Z",
       "min_created_at": "2022-01-02T20:16:39Z",
       "parquet_file": "data/repos/mlflow__mlflow.parquet",
-      "total_prs_stored": 18609
+      "total_prs_stored": 19024
     },
     "neovim/neovim": {
       "backfill_complete": true,
@@ -306,12 +306,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:30:49Z",
-      "max_created_at": "2026-12-13T16:03:39Z",
-      "max_updated_at": "2026-12-13T18:17:05Z",
+      "last_synced_at": "2026-12-20T10:32:32Z",
+      "max_created_at": "2026-12-20T05:54:24Z",
+      "max_updated_at": "2026-12-20T10:00:11Z",
       "min_created_at": "2022-01-01T01:44:27Z",
       "parquet_file": "data/repos/neovim__neovim.parquet",
-      "total_prs_stored": 17455
+      "total_prs_stored": 17571
     },
     "numpy/numpy": {
       "backfill_complete": true,
@@ -319,12 +319,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:17:45Z",
-      "max_created_at": "2026-12-13T17:10:32Z",
-      "max_updated_at": "2026-12-13T17:33:24Z",
+      "last_synced_at": "2026-12-20T10:19:55Z",
+      "max_created_at": "2026-12-20T02:06:50Z",
+      "max_updated_at": "2026-12-20T05:50:39Z",
       "min_created_at": "2022-01-01T04:13:48Z",
       "parquet_file": "data/repos/numpy__numpy.parquet",
-      "total_prs_stored": 8829
+      "total_prs_stored": 8905
     },
     "obsproject/obs-studio": {
       "backfill_complete": true,
@@ -332,12 +332,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:32:11Z",
-      "max_created_at": "2026-12-12T18:53:06Z",
-      "max_updated_at": "2026-12-13T18:40:24Z",
+      "last_synced_at": "2026-12-20T10:34:37Z",
+      "max_created_at": "2026-12-19T17:41:23Z",
+      "max_updated_at": "2026-12-20T00:40:15Z",
       "min_created_at": "2022-01-01T12:21:42Z",
       "parquet_file": "data/repos/obsproject__obs-studio.parquet",
-      "total_prs_stored": 4577
+      "total_prs_stored": 4590
     },
     "pallets/flask": {
       "backfill_complete": true,
@@ -345,7 +345,7 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:53:09Z",
+      "last_synced_at": "2026-12-20T09:56:54Z",
       "max_created_at": "2026-10-30T15:04:26Z",
       "max_updated_at": "2026-11-24T16:15:45Z",
       "min_created_at": "2022-01-01T16:03:49Z",
@@ -358,12 +358,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:16:03Z",
-      "max_created_at": "2026-12-13T16:14:37Z",
-      "max_updated_at": "2026-12-13T19:08:55Z",
+      "last_synced_at": "2026-12-20T10:16:33Z",
+      "max_created_at": "2026-12-20T07:58:52Z",
+      "max_updated_at": "2026-12-20T09:42:23Z",
       "min_created_at": "2022-01-01T01:21:35Z",
       "parquet_file": "data/repos/pandas-dev__pandas.parquet",
-      "total_prs_stored": 17113
+      "total_prs_stored": 17189
     },
     "prettier/prettier": {
       "backfill_complete": true,
@@ -371,12 +371,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T19:03:30Z",
-      "max_created_at": "2026-12-13T18:40:06Z",
-      "max_updated_at": "2026-12-13T19:02:26Z",
+      "last_synced_at": "2026-12-20T10:06:20Z",
+      "max_created_at": "2026-12-20T09:32:29Z",
+      "max_updated_at": "2026-12-20T09:35:12Z",
       "min_created_at": "2022-01-01T17:25:12Z",
       "parquet_file": "data/repos/prettier__prettier.parquet",
-      "total_prs_stored": 6291
+      "total_prs_stored": 6355
     },
     "prometheus/prometheus": {
       "backfill_complete": true,
@@ -384,12 +384,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:09:27Z",
-      "max_created_at": "2026-12-13T17:25:46Z",
-      "max_updated_at": "2026-12-13T18:49:10Z",
+      "last_synced_at": "2026-12-20T10:11:26Z",
+      "max_created_at": "2026-12-20T09:24:58Z",
+      "max_updated_at": "2026-12-20T09:53:49Z",
       "min_created_at": "2022-01-02T02:48:37Z",
       "parquet_file": "data/repos/prometheus__prometheus.parquet",
-      "total_prs_stored": 7700
+      "total_prs_stored": 7781
     },
     "pydantic/pydantic": {
       "backfill_complete": true,
@@ -397,12 +397,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:52:20Z",
-      "max_created_at": "2026-12-13T18:46:11Z",
-      "max_updated_at": "2026-12-13T18:47:27Z",
+      "last_synced_at": "2026-12-20T09:56:09Z",
+      "max_created_at": "2026-12-18T17:39:22Z",
+      "max_updated_at": "2026-12-18T21:31:35Z",
       "min_created_at": "2022-01-03T20:19:43Z",
       "parquet_file": "data/repos/pydantic__pydantic.parquet",
-      "total_prs_stored": 4739
+      "total_prs_stored": 4777
     },
     "pytest-dev/pytest": {
       "backfill_complete": true,
@@ -410,12 +410,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:52:49Z",
-      "max_created_at": "2026-12-13T16:59:45Z",
-      "max_updated_at": "2026-12-13T18:49:15Z",
+      "last_synced_at": "2026-12-20T09:56:32Z",
+      "max_created_at": "2026-12-20T08:19:45Z",
+      "max_updated_at": "2026-12-20T09:24:10Z",
       "min_created_at": "2022-01-01T19:48:47Z",
       "parquet_file": "data/repos/pytest-dev__pytest.parquet",
-      "total_prs_stored": 3585
+      "total_prs_stored": 3635
     },
     "python-poetry/poetry": {
       "backfill_complete": true,
@@ -423,12 +423,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:57:02Z",
-      "max_created_at": "2026-12-13T15:23:31Z",
-      "max_updated_at": "2026-12-13T18:42:28Z",
+      "last_synced_at": "2026-12-20T10:00:20Z",
+      "max_created_at": "2026-12-20T05:21:18Z",
+      "max_updated_at": "2026-12-20T08:59:41Z",
       "min_created_at": "2022-01-01T17:00:38Z",
       "parquet_file": "data/repos/python-poetry__poetry.parquet",
-      "total_prs_stored": 2353
+      "total_prs_stored": 2373
     },
     "python/cpython": {
       "backfill_complete": true,
@@ -436,12 +436,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:52:06Z",
-      "max_created_at": "2026-12-13T18:10:30Z",
-      "max_updated_at": "2026-12-13T18:45:22Z",
+      "last_synced_at": "2026-12-20T09:55:55Z",
+      "max_created_at": "2026-12-20T08:37:08Z",
+      "max_updated_at": "2026-12-20T09:47:06Z",
       "min_created_at": "2022-01-01T01:44:15Z",
       "parquet_file": "data/repos/python__cpython.parquet",
-      "total_prs_stored": 51262
+      "total_prs_stored": 51625
     },
     "ray-project/ray": {
       "backfill_complete": true,
@@ -449,12 +449,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:10:31Z",
-      "max_created_at": "2026-12-13T19:08:05Z",
-      "max_updated_at": "2026-12-13T19:09:56Z",
+      "last_synced_at": "2026-12-20T10:12:31Z",
+      "max_created_at": "2026-12-20T07:56:59Z",
+      "max_updated_at": "2026-12-20T09:38:54Z",
       "min_created_at": "2022-01-01T00:59:05Z",
       "parquet_file": "data/repos/ray-project__ray.parquet",
-      "total_prs_stored": 32717
+      "total_prs_stored": 32907
     },
     "redis/redis": {
       "backfill_complete": true,
@@ -462,12 +462,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:08:45Z",
-      "max_created_at": "2026-12-13T16:16:43Z",
-      "max_updated_at": "2026-12-13T18:08:07Z",
+      "last_synced_at": "2026-12-20T10:10:33Z",
+      "max_created_at": "2026-12-19T01:27:50Z",
+      "max_updated_at": "2026-12-20T10:09:25Z",
       "min_created_at": "2022-01-01T10:25:25Z",
       "parquet_file": "data/repos/redis__redis.parquet",
-      "total_prs_stored": 4084
+      "total_prs_stored": 4117
     },
     "rust-lang/rust": {
       "backfill_complete": true,
@@ -475,12 +475,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T18:57:36Z",
-      "max_created_at": "2026-12-13T18:47:49Z",
-      "max_updated_at": "2026-12-13T18:48:00Z",
+      "last_synced_at": "2026-12-20T10:01:02Z",
+      "max_created_at": "2026-12-20T09:39:00Z",
+      "max_updated_at": "2026-12-20T10:00:12Z",
       "min_created_at": "2022-01-01T04:22:16Z",
       "parquet_file": "data/repos/rust-lang__rust.parquet",
-      "total_prs_stored": 51518
+      "total_prs_stored": 51801
     },
     "scikit-learn/scikit-learn": {
       "backfill_complete": true,
@@ -488,12 +488,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "AI/ML & Data",
-      "last_synced_at": "2026-12-13T19:17:08Z",
-      "max_created_at": "2026-12-13T17:30:48Z",
-      "max_updated_at": "2026-12-13T17:59:41Z",
+      "last_synced_at": "2026-12-20T10:19:15Z",
+      "max_created_at": "2026-12-20T10:05:19Z",
+      "max_updated_at": "2026-12-20T10:06:14Z",
       "min_created_at": "2022-01-01T04:32:09Z",
       "parquet_file": "data/repos/scikit-learn__scikit-learn.parquet",
-      "total_prs_stored": 9432
+      "total_prs_stored": 9497
     },
     "scrapy/scrapy": {
       "backfill_complete": true,
@@ -501,12 +501,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Python",
-      "last_synced_at": "2026-12-13T18:57:21Z",
-      "max_created_at": "2026-12-12T22:14:24Z",
-      "max_updated_at": "2026-12-13T04:32:22Z",
+      "last_synced_at": "2026-12-20T10:00:52Z",
+      "max_created_at": "2026-12-19T14:49:11Z",
+      "max_updated_at": "2026-12-19T18:21:02Z",
       "min_created_at": "2022-01-07T04:52:18Z",
       "parquet_file": "data/repos/scrapy__scrapy.parquet",
-      "total_prs_stored": 2378
+      "total_prs_stored": 2399
     },
     "serde-rs/serde": {
       "backfill_complete": true,
@@ -514,12 +514,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:07:57Z",
-      "max_created_at": "2026-12-11T16:13:37Z",
-      "max_updated_at": "2026-12-12T07:12:56Z",
+      "last_synced_at": "2026-12-20T10:07:12Z",
+      "max_created_at": "2026-12-19T22:09:44Z",
+      "max_updated_at": "2026-12-19T22:09:44Z",
       "min_created_at": "2022-01-01T12:43:32Z",
       "parquet_file": "data/repos/serde-rs__serde.parquet",
-      "total_prs_stored": 414
+      "total_prs_stored": 418
     },
     "storybookjs/storybook": {
       "backfill_complete": true,
@@ -527,12 +527,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:32:26Z",
-      "max_created_at": "2026-12-13T14:07:45Z",
-      "max_updated_at": "2026-12-13T18:20:33Z",
+      "last_synced_at": "2026-12-20T10:34:55Z",
+      "max_created_at": "2026-12-20T04:20:25Z",
+      "max_updated_at": "2026-12-20T10:10:14Z",
       "min_created_at": "2022-01-02T03:25:31Z",
       "parquet_file": "data/repos/storybookjs__storybook.parquet",
-      "total_prs_stored": 10758
+      "total_prs_stored": 10824
     },
     "strapi/strapi": {
       "backfill_complete": true,
@@ -540,12 +540,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:33:47Z",
-      "max_created_at": "2026-12-11T17:14:22Z",
-      "max_updated_at": "2026-12-13T16:01:21Z",
+      "last_synced_at": "2026-12-20T10:36:29Z",
+      "max_created_at": "2026-12-20T04:39:42Z",
+      "max_updated_at": "2026-12-20T10:03:40Z",
       "min_created_at": "2022-01-01T15:24:29Z",
       "parquet_file": "data/repos/strapi__strapi.parquet",
-      "total_prs_stored": 9879
+      "total_prs_stored": 9966
     },
     "supabase/supabase": {
       "backfill_complete": true,
@@ -553,12 +553,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Apps & DevTools",
-      "last_synced_at": "2026-12-13T19:31:26Z",
-      "max_created_at": "2026-12-13T18:03:40Z",
-      "max_updated_at": "2026-12-13T19:11:18Z",
+      "last_synced_at": "2026-12-20T10:33:14Z",
+      "max_created_at": "2026-12-20T07:37:40Z",
+      "max_updated_at": "2026-12-20T09:16:41Z",
       "min_created_at": "2022-01-01T20:51:55Z",
       "parquet_file": "data/repos/supabase__supabase.parquet",
-      "total_prs_stored": 26348
+      "total_prs_stored": 26611
     },
     "sveltejs/svelte": {
       "backfill_complete": true,
@@ -566,12 +566,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T18:59:18Z",
-      "max_created_at": "2026-12-13T17:35:47Z",
-      "max_updated_at": "2026-12-13T18:52:05Z",
+      "last_synced_at": "2026-12-20T10:02:34Z",
+      "max_created_at": "2026-12-20T07:41:09Z",
+      "max_updated_at": "2026-12-20T07:41:59Z",
       "min_created_at": "2022-01-02T13:46:26Z",
       "parquet_file": "data/repos/sveltejs__svelte.parquet",
-      "total_prs_stored": 6307
+      "total_prs_stored": 6487
     },
     "tailwindlabs/tailwindcss": {
       "backfill_complete": true,
@@ -579,12 +579,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T19:03:50Z",
-      "max_created_at": "2026-12-13T11:11:26Z",
-      "max_updated_at": "2026-12-13T11:11:27Z",
+      "last_synced_at": "2026-12-20T10:06:39Z",
+      "max_created_at": "2026-12-18T21:30:27Z",
+      "max_updated_at": "2026-12-19T22:55:21Z",
       "min_created_at": "2022-01-03T10:08:09Z",
       "parquet_file": "data/repos/tailwindlabs__tailwindcss.parquet",
-      "total_prs_stored": 3081
+      "total_prs_stored": 3087
     },
     "tokio-rs/tokio": {
       "backfill_complete": true,
@@ -592,12 +592,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Systems (Rust/Go/C++)",
-      "last_synced_at": "2026-12-13T19:07:52Z",
-      "max_created_at": "2026-12-11T20:28:54Z",
-      "max_updated_at": "2026-12-13T18:20:00Z",
+      "last_synced_at": "2026-12-20T10:06:55Z",
+      "max_created_at": "2026-12-20T09:33:51Z",
+      "max_updated_at": "2026-12-20T10:04:24Z",
       "min_created_at": "2022-01-03T13:56:17Z",
       "parquet_file": "data/repos/tokio-rs__tokio.parquet",
-      "total_prs_stored": 2685
+      "total_prs_stored": 2705
     },
     "traefik/traefik": {
       "backfill_complete": true,
@@ -605,12 +605,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "Cloud & Infra",
-      "last_synced_at": "2026-12-13T19:15:41Z",
-      "max_created_at": "2026-12-13T11:24:16Z",
-      "max_updated_at": "2026-12-13T11:25:04Z",
+      "last_synced_at": "2026-12-20T10:15:54Z",
+      "max_created_at": "2026-12-20T07:34:39Z",
+      "max_updated_at": "2026-12-20T07:43:53Z",
       "min_created_at": "2022-01-03T18:05:56Z",
       "parquet_file": "data/repos/traefik__traefik.parquet",
-      "total_prs_stored": 3506
+      "total_prs_stored": 3559
     },
     "vercel/next.js": {
       "backfill_complete": true,
@@ -618,12 +618,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T18:53:14Z",
-      "max_created_at": "2026-12-13T16:51:49Z",
-      "max_updated_at": "2026-12-13T18:53:04Z",
+      "last_synced_at": "2026-12-20T09:56:59Z",
+      "max_created_at": "2026-12-20T07:05:34Z",
+      "max_updated_at": "2026-12-20T09:33:11Z",
       "min_created_at": "2022-01-01T15:11:37Z",
       "parquet_file": "data/repos/vercel__next.js.parquet",
-      "total_prs_stored": 33236
+      "total_prs_stored": 33529
     },
     "vitejs/vite": {
       "backfill_complete": true,
@@ -631,12 +631,12 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T19:02:52Z",
-      "max_created_at": "2026-12-13T17:08:57Z",
-      "max_updated_at": "2026-12-13T17:09:21Z",
+      "last_synced_at": "2026-12-20T10:05:40Z",
+      "max_created_at": "2026-12-20T06:44:40Z",
+      "max_updated_at": "2026-12-20T10:04:10Z",
       "min_created_at": "2022-01-01T08:33:52Z",
       "parquet_file": "data/repos/vitejs__vite.parquet",
-      "total_prs_stored": 7764
+      "total_prs_stored": 7844
     },
     "vuejs/core": {
       "backfill_complete": true,
@@ -644,13 +644,13 @@
       "backfill_head_synced_at": null,
       "backfill_start_target": "2022-01-01",
       "ecosystem": "JavaScript/TypeScript",
-      "last_synced_at": "2026-12-13T18:58:43Z",
-      "max_created_at": "2026-12-13T12:15:45Z",
-      "max_updated_at": "2026-12-13T15:01:13Z",
+      "last_synced_at": "2026-12-20T10:02:00Z",
+      "max_created_at": "2026-12-20T04:30:36Z",
+      "max_updated_at": "2026-12-20T05:43:26Z",
       "min_created_at": "2022-01-01T07:51:56Z",
       "parquet_file": "data/repos/vuejs__core.parquet",
-      "total_prs_stored": 4888
+      "total_prs_stored": 4956
     }
   },
-  "updated_at": "2026-12-13T19:36:23Z"
+  "updated_at": "2026-12-20T10:38:53Z"
 }
